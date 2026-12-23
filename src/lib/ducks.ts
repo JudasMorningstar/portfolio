@@ -31,6 +31,29 @@ export const crew = {
   },
 } as const;
 
+/** Scenes act out one moment in a story. Draw one only when no crew or mood duck fits the moment. */
+export const scenes = {
+  // diving down a mountain in goggles
+  dive: {
+    width: 200,
+    height: 192,
+    art: `<path d="M0,0 L58,-122 L74,-104 L82,-110 L196,0" class="line" /><path d="M41,-86 L52,-76 L61,-88 L72,-78 L84,-90 L101,-92" class="line" /><g transform="translate(140 -112) rotate(44) scale(.78) translate(-46 60)"><path d="M0,-14 L-2,-5 C-3,-1 -1,0 3,0 H13 C17,0 17,-5 13,-6 L7,-7 L8,-14" transform="translate(20 -8) rotate(48)" /><path d="M0,-14 L-2,-5 C-3,-1 -1,0 3,0 H13 C17,0 17,-5 13,-6 L7,-7 L8,-14" transform="translate(44 -4) rotate(48)" /><path d="M5,-50 C14,-41 27,-44 35,-52 C44,-61 41,-76 41,-92 C41,-106 50,-115 62,-115 C74,-115 83,-106 83,-94 C83,-84 76,-80 75,-71 C75,-62 88,-54 88,-38 C88,-20 72,-13 49,-13 C23,-13 5,-24 5,-50 Z" /><path d="M60,-115 C58,-121 61,-125 66,-125" class="line" /><path d="M75,-96 C82,-101 97,-98 98,-92 C98,-86 85,-84 76,-87 C71,-89 71,-94 75,-96 Z" /><path d="M42,-100 L60,-103" class="line" /><path d="M60,-110 H82 C86,-110 87,-107 87,-104 V-99 C87,-95 85,-94 82,-94 H64 C60,-94 58,-96 58,-99 V-107 C58,-109 59,-110 60,-110 Z" style="fill:var(--color-vehicles)" /><path d="M60,-58 C48,-66 26,-66 6,-84 C-2,-90 -10,-80 -4,-72 C10,-52 34,-40 56,-42" /></g><path d="M84,-176 L98,-162 M104,-190 L116,-178 M70,-156 L84,-142" class="line" />`,
+  },
+  // blown around by wind from every side, with the drone upside down
+  tossed: {
+    width: 216,
+    height: 186,
+    art: `<g transform="translate(62 -26) rotate(-24 44 -50)"><path d="M0,-14 L-2,-5 C-3,-1 -1,0 3,0 H13 C17,0 17,-5 13,-6 L7,-7 L8,-14" transform="translate(22 -5) rotate(16)" /><path d="M0,-14 L-2,-5 C-3,-1 -1,0 3,0 H13 C17,0 17,-5 13,-6 L7,-7 L8,-14" transform="translate(60 -5) rotate(-16)" /><path d="M28,-46 C14,-46 2,-56 -6,-68 C-1,-76 12,-70 20,-62 C27,-57 34,-54 42,-54" /><path d="M5,-50 C14,-41 27,-44 35,-52 C44,-61 41,-76 41,-92 C41,-106 50,-115 62,-115 C74,-115 83,-106 83,-94 C83,-84 76,-80 75,-71 C75,-62 88,-54 88,-38 C88,-20 72,-13 49,-13 C23,-13 5,-24 5,-50 Z" /><path d="M58,-115 L55,-127 M63,-115 V-129 M68,-114 L72,-126" class="line" /><path d="M54,-100 A7,7.50 0 1 0 68,-100 A7,7.50 0 1 0 54,-100 Z" /><ellipse cx="62" cy="-100" rx="2.2" ry="2.8" class="dot" /><path d="M70,-103 A7,7.50 0 1 0 84,-103 A7,7.50 0 1 0 70,-103 Z" /><ellipse cx="78" cy="-103" rx="2.2" ry="2.8" class="dot" /><path d="M78,-84 C86,-82 97,-73 93,-68 C88,-65 77,-73 74,-80 Z" /><path d="M78,-92 C86,-99 102,-100 103,-94 C103,-88 88,-84 79,-84 C74,-84 74,-89 78,-92 Z" /><path d="M60,-46 C76,-44 92,-50 104,-62 C113,-65 114,-53 106,-45 C94,-34 76,-30 60,-33" /></g><path d="M0,0 H40 C54,0 54,-18 42,-18 C34,-18 33,-8 40,-7" class="line" transform="translate(0 -120) scale(1 1)" /><path d="M0,0 H40 C54,0 54,-18 42,-18 C34,-18 33,-8 40,-7" class="line" transform="translate(4 -24) scale(1 1)" /><path d="M0,0 H40 C54,0 54,-18 42,-18 C34,-18 33,-8 40,-7" class="line" transform="translate(214 -60) scale(-1 1)" /><path d="M0,0 H40 C54,0 54,-18 42,-18 C34,-18 33,-8 40,-7" class="line" transform="translate(214 -16) scale(-1 1)" /><path d="M-14,0 H14 M-8,0 L-3,6 H3 L8,0 M-20,-3 H-6 M6,-3 H20" class="line" transform="translate(176 -150) rotate(157) scale(1.25)" /><path d="M196,-176 C206,-170 208,-158 202,-150 M152,-134 C146,-142 147,-154 154,-160" class="line" />`,
+  },
+  // an instructor with a cap and notes, watching a drone
+  instructor: {
+    width: 174,
+    height: 142,
+    art: `<g transform="translate(58 0)"><g transform="translate(116 0) scale(-1 1)"><path d="M0,-14 L-2,-5 C-3,-1 -1,0 3,0 H13 C17,0 17,-5 13,-6 L7,-7 L8,-14" transform="translate(30 0)" /><path d="M0,-14 L-2,-5 C-3,-1 -1,0 3,0 H13 C17,0 17,-5 13,-6 L7,-7 L8,-14" transform="translate(56 0)" /><path d="M5,-50 C14,-41 27,-44 35,-52 C44,-61 41,-76 41,-92 C41,-106 50,-115 62,-115 C74,-115 83,-106 83,-94 C83,-84 76,-80 75,-71 C75,-62 88,-54 88,-38 C88,-20 72,-13 49,-13 C23,-13 5,-24 5,-50 Z" /><path d="M60,-115 C58,-121 61,-125 66,-125" class="line" /><ellipse cx="63" cy="-99" rx="2.1" ry="2.8" class="dot" /><ellipse cx="74" cy="-103" rx="2.1" ry="2.8" class="dot" /><path d="M75,-96 C82,-101 97,-98 98,-92 C98,-86 85,-84 76,-87 C71,-89 71,-94 75,-96 Z" /><path d="M86,-66 L112,-60 L104,-26 L78,-32 Z" /><path d="M88,-54 L104,-50 M86,-46 L102,-42 M84,-38 L94,-36" class="line" /><path d="M56,-49 C64,-40 72,-39 80,-43 C88,-46 91,-37 84,-33 C74,-27 62,-28 54,-35" /><path d="M42,-105 C42,-121 52,-126 63,-126 C75,-126 83,-118 83,-106 Z" /><path d="M80,-112 C92,-114 102,-111 104,-106 H80 Z" /></g></g><path d="M-14,0 H14 M-8,0 L-3,6 H3 L8,0 M-20,-3 H-6 M6,-3 H20" class="line" transform="translate(26 -112) scale(1.25)" /><path d="M8,-84 C10,-76 18,-74 24,-78 M2,-72 C8,-62 24,-60 32,-68" class="line" />`,
+  },
+} as const;
+export type Scene = keyof typeof scenes;
+
 /**
  * Moods show how a piece of work felt. What a duck carries takes the project's colour, from --mark.
  * Look for the closest feeling here before drawing a new duck.

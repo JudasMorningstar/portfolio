@@ -69,10 +69,11 @@ Original line ducks are the personality of the site. All of them live in `src/li
 - The body tells the feeling before the prop does. Props come from sets and desks, such as an apple box.
 - Use references for mood only. Draw from scratch and never trace someone else’s art.
 
-### Three jobs
+### Four jobs
 
 - **Crew**: `<DuckLine>`, on the lines between homepage sections. `lamp`, `pilot`, `picture` and `headphones` stand for the projects, in list order. `asleep` is above the journal. `notes` listens above “Tell me what isn’t working”. A new project gets a new duck.
 - **Moods**: `mood` and an optional `note` in an entry, or `<MoodDuck>` in a story. The writing says what happened; the duck shows how it felt. Junade chooses the mood and writes the note. Never guess: ask. One per entry at most, and most entries need none.
+- **Story**: `<StoryDuck>`, in stories. Each one acts out its own part of the story, placed just before that section’s heading. Never a random one. Use a crew duck if it fits, or draw a `scene`. Same faint peach outline as the background ducks.
 - **Background**: `<BackgroundDuck>`, for fun, homepage only. A faint peach outline (`duck`, `#ffd297` at half opacity) with no fill, turned at odd angles, in empty space, never behind writing. Always that one tone, and always quieter than the project colours. If the page feels busy, remove some of these first.
 
 Keep them small and still. Colour only what a duck carries, in its project’s colour. Terracotta marks what’s wrong: the angry duck’s sparks, the lost duck’s cross.

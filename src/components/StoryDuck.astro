@@ -1,0 +1,47 @@
+---
+// A background duck that acts out this part of a story. It stands beside the text where there's
+// room, and between sections where there isn't. Never behind writing.
+import Duck from '@/components/Duck.astro';
+import { crew, scenes, type Crew, type Scene } from '@/lib/ducks';
+
+interface Props {
+  name: Scene | Crew;
+  /** Beside the text only: moves the duck down from where it's placed. */
+  down?: string;
+}
+
+const { name, down = '0px' } = Astro.props;
+const duck = name in scenes ? scenes[name as Scene] : crew[name as Crew];
+---
+
+<div class="story-duck" style={`--down:${down}`}>
+  <Duck {...duck} />
+</div>
+
+<style>
+  .story-duck {
+    --duck-height: 112px;
+    --color-ink-faint: var(--color-duck);
+    --color-vehicles: var(--color-paper);
+    display: flex;
+    justify-content: flex-end;
+    margin: 2rem 0.5rem -1rem 0;
+    pointer-events: none;
+  }
+  .story-duck :global(.duck) {
+    opacity: 0.6;
+  }
+  @media (min-width: 1000px) {
+    .story-duck {
+      --duck-height: 168px;
+      position: relative;
+      height: 0;
+      margin: 0;
+    }
+    .story-duck :global(.duck) {
+      position: absolute;
+      top: var(--down);
+      right: 0;
+    }
+  }
+</style>
