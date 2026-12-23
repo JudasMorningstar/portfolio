@@ -27,31 +27,41 @@ Colours come from script breakdowns, where each kind of thing has its own highli
 - Mark a project's name with `<Marked>`. Take its colour from `projects` in `src/lib/site.ts`; don't hard-code it.
 - Inside an interactive piece, a project's colour may show state: yours to move, done, height left.
 - A new project takes the breakdown colour of what it deals with. If none fits, ask. Don't invent a meaning.
-- Everything else is ink on paper. Never let colour be the only signal: put it in words too.
+- Everything else is ink on paper, apart from the faint peach outline of the background ducks, which means nothing. Never let colour be the only signal: put it in words too.
 
 ## Type says who is speaking
 
 - **Literata**: Junade.
 - **Courier Prime**, the typeface of scripts: dates, project marks, status, build logs.
 - **Inter**: only inside a working piece of interface.
-- **Handwriting**: margin notes in stories. Reenie Beanie is a stand-in until Junade's own font is ready.
+- **Excalifont**, Junade’s handwriting: margin notes and the few words beside a mood duck. Never whole paragraphs.
 
 Don't add another typeface.
 
-## The duck crew
+## The ducks
 
-Six original line ducks stand on the lines between homepage sections. They're the quiet joke of the site, and each has a job:
+Original line ducks are the personality of the site. All of them live in `src/lib/ducks.ts`. Run `pnpm dev` and open `/ducks` to see and pick them. That page never goes live.
 
-| Duck | Job |
-| --- | --- |
-| `lamp`, `pilot`, `picture`, `headphones` | One per project, in the order of the project list |
-| `asleep` | Above the journal |
-| `notes` | Above “Tell me what isn’t working”: the rubber duck you explain a bug to |
+### Pick before you draw
 
-- Keep them small, grey and still. Never put them behind writing or use them as wallpaper.
-- Colour only what a duck carries, and only in its project's colour.
-- A new project gets a new duck. Keep the same body, dot eyes, bean beak and head curl, and draw it from scratch. Never trace someone else's art.
-- The art is in `src/lib/ducks.ts`. Place ducks with `<DuckLine>`.
+1. Look for the closest duck by its `feelings`, not only its name. Close is good enough.
+2. Draw a new one only if none fits. Say which ducks you considered and why they don’t work, and ask Junade first.
+3. Add the new duck to the collection with a `stage`, `label` and `feelings`, so it’s never drawn twice.
+
+### Drawing one
+
+- Same family: pear body, long neck, dot eyes, bean beak, head curl, one thin outline, no shading.
+- Vary the pose. Front, back, left, right, sitting, bent over, slumped. Not another duck standing in profile.
+- The body tells the feeling before the prop does. Props come from sets and desks, such as an apple box.
+- Use references for mood only. Draw from scratch and never trace someone else’s art.
+
+### Three jobs
+
+- **Crew**: `<DuckLine>`, on the lines between homepage sections. `lamp`, `pilot`, `picture` and `headphones` stand for the projects, in list order. `asleep` is above the journal. `notes` listens above “Tell me what isn’t working”. A new project gets a new duck.
+- **Moods**: `mood` and an optional `note` in an entry, or `<MoodDuck>` in a story. The writing says what happened; the duck shows how it felt. Junade chooses the mood and writes the note. Never guess: ask. One per entry at most, and most entries need none.
+- **Background**: `<BackgroundDuck>`, for fun, homepage only. A faint peach outline (`duck`, `#ffd297` at half opacity) with no fill, turned at odd angles, in empty space, never behind writing. Always that one tone, and always quieter than the project colours. If the page feels busy, remove some of these first.
+
+Keep them small and still. Colour only what a duck carries, in its project’s colour. Terracotta marks what’s wrong: the angry duck’s sparks, the lost duck’s cross.
 
 ## Interactive pieces
 

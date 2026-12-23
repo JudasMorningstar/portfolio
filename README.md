@@ -24,6 +24,8 @@ summary: "The few lines that show on the homepage."
 Optional. Write something here and the entry gets its own page.
 ```
 
+Add `mood` and a short `note` when how it felt is part of the story. Run `pnpm dev` and open `/ducks` to pick one.
+
 `status` is `Rough`, `Building` or `Done`. Leave `project` out if the entry isn't about one. Add `kind: log` for a build log.
 
 Longer stories go in `src/content/stories` as `.md` or `.mdx`.

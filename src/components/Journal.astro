@@ -1,5 +1,6 @@
 ---
 import Marked from '@/components/Marked.astro';
+import MoodDuck from '@/components/MoodDuck.astro';
 import Row from '@/components/Row.astro';
 import { getJournal, hasPage, shortDate, unfinished } from '@/lib/posts';
 import { projects } from '@/lib/site';
@@ -15,7 +16,7 @@ const entries = await getJournal();
 <div class="mt-12 flex flex-col gap-11">
   {
     entries.map((entry) => {
-      const { title, date, status, summary, kind } = entry.data;
+      const { title, date, status, summary, kind, mood, note } = entry.data;
       const project = entry.data.project && projects[entry.data.project];
       return (
         <Row id={entry.id}>
@@ -38,6 +39,11 @@ const entries = await getJournal();
             {summary.trim()}
           </p>
           {unfinished[status] && <p class="mt-1.5 font-script text-base text-ink-faint">{unfinished[status]}</p>}
+          {mood && (
+            <Fragment slot="mood">
+              <MoodDuck mood={mood} note={note} project={entry.data.project} />
+            </Fragment>
+          )}
         </Row>
       );
     })

@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import MoodDuck from '@/components/MoodDuck.astro';
 import Post from '@/layouts/Post.astro';
 import { getJournal, hasPage } from '@/lib/posts';
 
@@ -8,10 +9,11 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, summary, project, date } = entry.data;
+const { title, summary, project, date, mood, note } = entry.data;
 const { Content } = await render(entry);
 ---
 
 <Post {title} description={summary} {project} updated={date} back={{ href: '/#journal', label: 'Back to the journal' }}>
+  {mood && <div class="mb-10"><MoodDuck {mood} {note} {project} /></div>}
   <Content />
 </Post>

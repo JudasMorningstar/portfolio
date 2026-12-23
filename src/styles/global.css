@@ -1,12 +1,20 @@
 @import 'tailwindcss';
 @source '../../drafts';
 
+@font-face {
+  font-family: Excalifont;
+  src: url('../fonts/Excalifont-Regular.woff2') format('woff2');
+  font-display: swap;
+}
+
 @theme {
   --color-paper: #fafaf7;
   --color-ink: #1a1915;
   --color-ink-soft: #45433c;
   --color-ink-faint: #5f5d55;
   --color-line: #dedcd3;
+  /* The outline of background ducks. BackgroundDuck.astro fades it. */
+  --color-duck: #ffd297;
   --color-line-duck: #c9c6ba;
   --color-line-strong: #a5a296;
   /* Highlighter colours from a script breakdown. Each one says what a project deals with. */
@@ -21,6 +29,8 @@
   --font-serif: 'Literata Variable', Georgia, serif;
   /* The build log, dates and status: the typeface scripts are written in. */
   --font-script: 'Courier Prime', Courier, monospace;
+  /* My handwriting, for a few words at a time. */
+  --font-hand: Excalifont, 'Comic Sans MS', cursive;
   /* Only inside working pieces of interface. */
   --font-interface: 'Inter Variable', system-ui, sans-serif;
 }
@@ -34,6 +44,8 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
+    /* Background ducks may hang over the edge. */
+    overflow-x: clip;
     font-size: 1.1875rem;
     line-height: 1.6;
   }

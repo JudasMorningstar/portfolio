@@ -1,0 +1,52 @@
+---
+// A duck in the background, there for fun. It sits in empty space, never behind writing.
+import Duck from '@/components/Duck.astro';
+import { crew, moods, type Crew, type Mood } from '@/lib/ducks';
+
+interface Props {
+  name: Mood | Crew;
+  /** "margin" needs room beside the page. "gap" fills in on narrower screens, where there is none. */
+  where: 'margin' | 'gap';
+  /** Degrees. */
+  turn?: number;
+  /** Position, and --duck-height if 120px is wrong. */
+  style: string;
+}
+
+const { name, where, turn = 0, style } = Astro.props;
+const duck = name in moods ? moods[name as Mood] : crew[name as Crew];
+---
+
+<div class:list={['background', where]} style={`${style};rotate:${turn}deg`}>
+  <Duck width={duck.width} art={duck.art} />
+</div>
+
+<style>
+  .background {
+    --duck-height: 120px;
+    /* Outline only, in one faint tone, so nothing back here reads as a project colour or a warning. */
+    --color-ink-faint: var(--color-duck);
+    --color-wrong: var(--color-duck);
+    opacity: 0.5;
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .margin {
+    display: none;
+  }
+  /* The smallest phones have no empty space to fill. */
+  @media (max-width: 340px) {
+    .gap {
+      display: none;
+    }
+  }
+  @media (min-width: 1240px) {
+    .margin {
+      display: block;
+    }
+    .gap {
+      display: none;
+    }
+  }
+</style>

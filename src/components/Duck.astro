@@ -1,0 +1,42 @@
+---
+interface Props {
+  width: number;
+  art: string;
+  height?: number;
+  /** Leave out when the duck is only there for fun. */
+  label?: string;
+}
+
+const { width, art, height = 142, label } = Astro.props;
+---
+
+<svg
+  class="duck"
+  viewBox={`0 ${-height} ${width} ${height}`}
+  set:html={art}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+/>
+
+<style is:global>
+  .duck {
+    flex: none;
+    height: var(--duck-height);
+    overflow: visible;
+  }
+  .duck path {
+    fill: var(--color-paper);
+    stroke: var(--color-ink-faint);
+    stroke-width: var(--duck-stroke, 1.75);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .duck .line {
+    fill: none;
+  }
+  .duck .dot {
+    fill: var(--color-ink-faint);
+  }
+</style>

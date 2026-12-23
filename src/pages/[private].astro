@@ -1,0 +1,80 @@
+---
+// The duck collection. Only exists while working on the site, never on the live one.
+import Duck from '@/components/Duck.astro';
+import Page from '@/layouts/Page.astro';
+import { showDrafts } from '@/lib/drafts';
+import { lost, moods, type Mood } from '@/lib/ducks';
+
+export function getStaticPaths() {
+  return showDrafts ? [{ params: { private: 'ducks' } }] : [];
+}
+
+const all = Object.entries(moods) as [Mood, (typeof moods)[Mood]][];
+const stages = [...new Set(all.map(([, duck]) => duck.stage))];
+---
+
+<Page title="The ducks · Junade Mchunu" description="Every mood duck, ready to pick.">
+  <main class="pt-[clamp(32px,5vw,56px)] pb-24">
+    <h1 class="section-title">The ducks</h1>
+    <p class="mt-3.5 max-w-[600px] text-ink-soft">
+      Pick how it felt. Clicking a duck copies the lines for your entry. Only you can see this page.
+    </p>
+    <duck-picker class="mt-12 flex flex-col gap-14">
+      {
+        stages.map((stage) => (
+          <section>
+            <h2 class="border-b border-line pb-3 text-[1.75rem] leading-tight tracking-[-0.014em]">{stage}</h2>
+            <div class="mt-4 grid grid-cols-2 gap-x-3 gap-y-4 lg:grid-cols-4">
+              {all
+                .filter(([, duck]) => duck.stage === stage)
+                .map(([name, duck]) => (
+                  <button
+                    type="button"
+                    data-mood={name}
+                    class="flex flex-col items-start rounded-lg p-3 text-left [--duck-height:clamp(84px,24vw,118px)] hover:bg-white"
+                  >
+                    <Duck width={duck.width} art={duck.art} />
+                    <span class="mt-3 font-hand text-[1.375rem] leading-snug">{duck.label}</span>
+                    <span class="font-hand text-base leading-snug text-ink-faint">{duck.feelings}</span>
+                    <code class="mt-1.5 font-script text-base text-ink-faint">{name}</code>
+                  </button>
+                ))}
+            </div>
+          </section>
+        ))
+      }
+      <div
+        role="status"
+        data-said
+        class="sticky bottom-4 min-h-14 max-w-fit rounded-lg border border-ink bg-white px-4 py-3.5 font-script text-base empty:invisible"
+      >
+      </div>
+    </duck-picker>
+
+    <section class="mt-4">
+      <h2 class="border-b border-line pb-3 text-[1.75rem] leading-tight tracking-[-0.014em]">Lost</h2>
+      <div class="mt-8 [--duck-height:150px]"><Duck {...lost} /></div>
+      <p class="mt-4 text-ink-soft">He lives on the <a href="/404">page that isn’t there</a>.</p>
+    </section>
+  </main>
+</Page>
+
+<script>
+  class DuckPicker extends HTMLElement {
+    connectedCallback() {
+      const said = this.querySelector('[data-said]')!;
+      this.querySelectorAll<HTMLElement>('[data-mood]').forEach((button) =>
+        button.addEventListener('click', async () => {
+          const lines = `mood: ${button.dataset.mood}\nnote: ""`;
+          try {
+            await navigator.clipboard.writeText(lines);
+            said.textContent = `Copied mood: ${button.dataset.mood}`;
+          } catch {
+            said.textContent = `Couldn’t copy. Type this in your entry: mood: ${button.dataset.mood}`;
+          }
+        }),
+      );
+    }
+  }
+  customElements.define('duck-picker', DuckPicker);
+</script>
