@@ -3,9 +3,9 @@
 My portfolio, kept as a journal. Built with Astro, TypeScript and Tailwind.
 
 ```sh
-npm install
-npm run dev      # http://localhost:4321, drafts included
-npm run build    # what goes live, no drafts
+pnpm install
+pnpm dev      # http://localhost:4321, drafts included
+pnpm build    # what goes live, no drafts
 ```
 
 ## Writing

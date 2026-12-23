@@ -64,8 +64,9 @@ Don't add another typeface.
 
 ## Working here
 
-- `npm run dev` shows drafts. `npm run build` type-checks and builds what goes live, without drafts.
-- `npm run build:drafts` builds with drafts into `dist-drafts/`. Never deploy that folder.
+- Use pnpm, never npm or yarn. `pnpm-lock.yaml` is the only lockfile.
+- `pnpm dev` shows drafts. `pnpm build` type-checks and builds what goes live, without drafts.
+- `pnpm build:drafts` builds with drafts into `dist-drafts/`. Never deploy that folder.
 - Projects: `src/lib/site.ts`. Colours and fonts: `src/styles/global.css`. Entry fields: `src/content.config.ts`.
-- Before calling a change done, run `npm run build`, then look at it at 360px, 390px and 1280px wide. Nothing may scroll sideways, and buttons, navigation and contact links are at least 44px tall.
+- Before calling a change done, run `pnpm build`, then look at it at 360px, 390px and 1280px wide. Nothing may scroll sideways, and buttons, navigation and contact links are at least 44px tall.
 - Ask before adding a dependency, changing the content fields or restructuring the homepage.

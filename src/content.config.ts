@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 import { projectIds } from './lib/site';
 
 // Drafts live in /drafts, which git ignores. They show up while writing
-// (`npm run dev`) and in `npm run build:drafts`, never in a normal build.
+// (`pnpm dev`) and in `pnpm build:drafts`, never in a normal build.
 const showDrafts = import.meta.env.DEV || process.env.SHOW_DRAFTS === '1';
 
 const posts = (folder: string) =>
