@@ -106,9 +106,9 @@ const start = { row: 0, day: 3 };
     align-items: flex-start;
     width: calc(100% / 6 - 2px);
     height: 56px;
+    /* Proplens purple: the booking that's yours to move. */
     border-color: var(--color-ink);
-    background: var(--color-ink);
-    color: #fff;
+    background: var(--color-props);
     font-weight: 600;
     text-align: left;
     cursor: grab;
@@ -154,6 +154,7 @@ const start = { row: 0, day: 3 };
     --nudge: 24px;
     border-color: var(--color-wrong);
     background: var(--color-wrong);
+    color: #fff;
   }
   [data-clash] [data-status] {
     color: var(--color-wrong);

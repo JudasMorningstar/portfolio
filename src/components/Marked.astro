@@ -1,0 +1,9 @@
+---
+import type { Mark } from '@/lib/site';
+
+interface Props {
+  as: Mark;
+}
+---
+
+<span class={`marked marked-${Astro.props.as}`}><slot /></span>

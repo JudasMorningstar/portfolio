@@ -8,6 +8,11 @@
   --color-ink-faint: #5f5d55;
   --color-line: #dedcd3;
   --color-line-strong: #a5a296;
+  /* Highlighter colours from a script breakdown. Each one says what a project deals with. */
+  --color-props: #d8c5f8;
+  --color-vehicles: #fbc1d8;
+  --color-dressing: #bfe3b4;
+  --color-sound: #e6c9a2;
   /* Terracotta means something is wrong. Never use it as decoration. */
   --color-wrong: #b5451b;
 
@@ -53,6 +58,25 @@
 }
 
 @layer components {
+  .marked {
+    padding: 0.06em 0.3em 0.1em;
+    background: var(--mark);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .marked-props {
+    --mark: var(--color-props);
+  }
+  .marked-vehicles {
+    --mark: var(--color-vehicles);
+  }
+  .marked-dressing {
+    --mark: var(--color-dressing);
+  }
+  .marked-sound {
+    --mark: var(--color-sound);
+  }
+
   .section-title {
     font-size: clamp(2rem, 4.4vw, 2.875rem);
     line-height: 1.12;

@@ -1,7 +1,5 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Status = CollectionEntry<'journal'>['data']['status'];
-
 export async function getJournal() {
   const entries = await getCollection('journal');
   return entries.sort(
@@ -10,9 +8,11 @@ export async function getJournal() {
 }
 
 export async function getStories() {
-  const stories = await getCollection('stories');
-  return stories.sort((a, b) => a.data.order - b.data.order);
+  return getCollection('stories');
 }
+
+// Finished work needs no label.
+export const unfinished = { Rough: 'Just an idea', Building: 'Still building', Done: undefined };
 
 export const hasPage = (entry: CollectionEntry<'journal'>) => Boolean(entry.body?.trim());
 

@@ -16,6 +16,7 @@ Journal entries are Markdown files in `src/content/journal`:
 ---
 title: "What I learned"
 date: 2026-12-23
+project: fpv-sensei
 status: Building
 summary: "The few lines that show on the homepage."
 ---
@@ -23,7 +24,7 @@ summary: "The few lines that show on the homepage."
 Optional. Write something here and the entry gets its own page.
 ```
 
-`status` is `Rough`, `Building` or `Done`. Add `kind: log` for a build log.
+`status` is `Rough`, `Building` or `Done`. Leave `project` out if the entry isn't about one. Add `kind: log` for a build log.
 
 Longer stories go in `src/content/stories` as `.md` or `.mdx`.
 
@@ -34,6 +35,4 @@ To publish something, move its file, and any component it uses, into `src`.
 
 ## Design
 
-- Terracotta appears only when something is wrong.
-- Literata is me. Courier Prime is the build log, dates and status.
-- Anything interactive has to show how something works.
+Every colour, typeface and interactive piece here has a reason. The rules are in [CLAUDE.md](CLAUDE.md).

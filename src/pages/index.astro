@@ -1,14 +1,13 @@
 ---
 import BookingBoard from '@/components/BookingBoard.astro';
 import Journal from '@/components/Journal.astro';
+import Marked from '@/components/Marked.astro';
 import Row from '@/components/Row.astro';
-import StatusMark from '@/components/StatusMark.astro';
 import Page from '@/layouts/Page.astro';
 import { getStories } from '@/lib/posts';
-import { email, github, linkedin, work } from '@/lib/site';
+import { email, github, linkedin, projectIds, projects } from '@/lib/site';
 
 const stories = await getStories();
-const section = 'border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9vw,112px)]';
 ---
 
 <Page
@@ -16,7 +15,6 @@ const section = 'border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9
   description="I work on film sets, and I build software for the people on them. A journal of what I’m making."
   nav={[
     { href: '#work', label: 'Work' },
-    ...(stories.length ? [{ href: '#stories', label: 'Stories' }] : []),
     { href: '#journal', label: 'Journal' },
     { href: '#contact', label: 'Contact' },
   ]}
@@ -33,54 +31,47 @@ const section = 'border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9
       <p class="mt-7"><a href={`mailto:${email}`} class="text-[1.0625rem] font-medium">Email me about a project</a></p>
     </section>
 
-    <section id="work" class="pb-[clamp(80px,10vw,128px)]">
+    <section class="pb-[clamp(72px,9vw,112px)]">
       <h2 class="section-title">Try booking the same van twice.</h2>
       <p class="mt-4 mb-8 max-w-[620px] text-ink-soft">
-        On a shoot, one double-booked van can hold up a whole set. This is how Proplens catches it. Drag the dark
-        booking onto Monday.
+        On a shoot, one double-booked van can hold up a whole set. This is how Proplens catches it. Drag “Return
+        lamps” onto Monday.
       </p>
       <BookingBoard />
+    </section>
 
-      <div class="mt-[clamp(56px,7vw,88px)] flex flex-col gap-8">
+    <section id="work" class="border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9vw,112px)]">
+      <h2 class="section-title">What I’m making</h2>
+      <p class="mt-3.5 max-w-[600px] text-ink-soft">
+        When we break down a script, <Marked as="props">props</Marked> are marked purple, <Marked as="vehicles"
+          >vehicles</Marked
+        > pink, <Marked as="dressing">set dressing</Marked> green and <Marked as="sound">sound</Marked> brown. I’ve marked
+        my projects by what they deal with.
+      </p>
+      <div class="mt-12 flex flex-col gap-11">
         {
-          work.map(({ name, href, about }) => (
-            <Row>
-              <h3 slot="label" class="text-[1.375rem] leading-[1.4] font-medium">
-                {href ? <a href={href}>{name}</a> : name}
-              </h3>
-              <p class="text-ink-soft">{about}</p>
-            </Row>
-          ))
+          projectIds.map((id) => {
+            const { name, mark, href, about } = projects[id];
+            const story = stories.find(({ data }) => data.project === id);
+            return (
+              <Row>
+                <h3 slot="label" class="text-2xl leading-[1.4] font-medium">
+                  <Marked as={mark}>{href ? <a href={href}>{name}</a> : name}</Marked>
+                </h3>
+                <p class="text-ink-soft sm:pt-0.5">{about}</p>
+                {story && (
+                  <p class="mt-2">
+                    How it started: <a href={`/stories/${story.id}/`}>{story.data.title}</a>
+                  </p>
+                )}
+              </Row>
+            );
+          })
         }
       </div>
     </section>
 
-    {
-      stories.length > 0 && (
-        <section id="stories" class={section}>
-          <h2 class="section-title">How I got here</h2>
-          <p class="mt-3.5 max-w-[600px] text-ink-soft">
-            My old portfolios felt like a digital CV. I had too many interests to fit on one. So this is a journal.
-          </p>
-          <div class="mt-11 flex flex-col gap-12">
-            {stories.map(({ id, data }) => (
-              <Row>
-                <div slot="label" class="flex items-center gap-[9px] font-script text-base sm:pt-2">
-                  <StatusMark status={data.status} />
-                  {data.status}
-                </div>
-                <h3 class="mb-2 text-[clamp(1.625rem,3vw,2rem)] leading-[1.22] tracking-[-0.014em]">
-                  <a href={`/stories/${id}/`}>{data.title}</a>
-                </h3>
-                <p class="text-ink-soft">{data.summary}</p>
-              </Row>
-            ))}
-          </div>
-        </section>
-      )
-    }
-
-    <section id="journal" class={section}>
+    <section id="journal" class="border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9vw,112px)]">
       <Journal />
     </section>
   </main>
@@ -90,11 +81,10 @@ const section = 'border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9
     <p class="mt-3.5 max-w-[560px] text-ink-soft">
       That’s usually where the good software starts. My hours overlap with Europe.
     </p>
-    <p class="mt-6 text-2xl"><a href={`mailto:${email}`}>{email}</a></p>
+    <p class="mt-4 text-2xl"><a class="inline-block py-1.5" href={`mailto:${email}`}>{email}</a></p>
     <div class="mt-14 flex flex-wrap gap-x-7 text-base">
       <a href={linkedin} class="py-2.5">LinkedIn</a>
       <a href={github} class="py-2.5">GitHub</a>
-      <a href="/rss.xml" class="py-2.5">RSS</a>
     </div>
   </footer>
 </Page>

@@ -8,10 +8,10 @@ export async function getStaticPaths() {
 }
 
 const { story } = Astro.props;
-const { title, summary, status, updated } = story.data;
+const { title, summary, project, updated } = story.data;
 const { Content } = await render(story);
 ---
 
-<Post {title} description={summary} {status} {updated} back={{ href: '/#stories', label: 'More stories' }}>
+<Post {title} description={summary} {project} {updated} back={{ href: '/#work', label: 'What I’m making' }}>
   <Content />
 </Post>
