@@ -1,0 +1,267 @@
+---
+import { days, jobs, MINE } from '@/lib/booking';
+
+const start = { row: 0, day: 3 };
+---
+
+<booking-board>
+  <div class="days" aria-hidden="true">
+    {days.map((day) => <div>{day.slice(0, 3)}</div>)}
+  </div>
+  <div class="board" data-board>
+    {
+      jobs.map((job, row) => (
+        <div class="lane" style={`--row:${row}`} data-lane>
+          <div class="vehicle">{job.vehicle}</div>
+          <div class="track">
+            <div class="booked" style={`--day:${job.day};--len:${job.len}`}>
+              <div>{job.name}</div>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+    <button
+      type="button"
+      class="mine"
+      data-mine
+      style={`--row:${start.row};--day:${start.day}`}
+      aria-label={`${MINE}, ${jobs[start.row].vehicle}, ${days[start.day]}. Use the arrow keys to move it.`}
+      >{MINE}</button
+    >
+  </div>
+  <div class="foot">
+    <div role="status" data-status>{jobs[start.row].vehicle} is free on {days[start.day]}.</div>
+    <button type="button" class="fix" data-fix hidden></button>
+  </div>
+</booking-board>
+
+<style>
+  booking-board {
+    --lane: 108px;
+    display: block;
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+    font: 15px/1.4 var(--font-interface);
+  }
+  .days {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-ink-faint);
+    font-size: 14px;
+  }
+  .board {
+    position: relative;
+    height: 316px;
+    margin-top: 8px;
+  }
+  .lane {
+    position: absolute;
+    inset: calc(var(--row) * var(--lane)) 0 auto;
+  }
+  .vehicle {
+    display: flex;
+    align-items: center;
+    height: 28px;
+    font-weight: 500;
+  }
+  .track {
+    position: relative;
+    height: 56px;
+    border-radius: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      #f4f3ee 0 calc(100% / 6 - 2px),
+      #fff calc(100% / 6 - 2px) calc(100% / 6)
+    );
+  }
+  .booked {
+    position: absolute;
+    inset: 0 auto 0 calc(100% / 6 * var(--day));
+    width: calc(100% / 6 * var(--len));
+    padding-right: 2px;
+  }
+  .booked > div,
+  .mine {
+    overflow: hidden;
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .booked > div {
+    height: 100%;
+    background: #fff;
+  }
+  .mine {
+    position: absolute;
+    top: calc(28px + var(--row) * var(--lane) + var(--nudge, 0px));
+    left: calc(100% / 6 * var(--day));
+    display: flex;
+    align-items: flex-start;
+    width: calc(100% / 6 - 2px);
+    height: 56px;
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+    font-weight: 600;
+    text-align: left;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    transition:
+      left 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      top 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    min-height: 61px;
+    margin-top: 12px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-line);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .fix {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-ink);
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .fix[hidden] {
+    display: none;
+  }
+
+  [data-dragging] .mine {
+    cursor: grabbing;
+    box-shadow: 0 8px 20px rgb(26 25 21 / 0.22);
+    transition: none;
+  }
+  /* Double-booked: drop below the other job so both stay readable. */
+  [data-clash] .mine {
+    --nudge: 24px;
+    border-color: var(--color-wrong);
+    background: var(--color-wrong);
+  }
+  [data-clash] [data-status] {
+    color: var(--color-wrong);
+  }
+  .lane[data-hit] .booked > div {
+    border-color: var(--color-wrong);
+    background: #fbede6;
+    color: #8a3212;
+  }
+
+  /* Six columns are narrow on a phone, so give the words all the room. */
+  @media (max-width: 480px) {
+    .booked > div,
+    .mine {
+      padding: 5px 4px;
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mine {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { clamp, days, MINE, isTaken, jobs, nextFreeDay } from '@/lib/booking';
+
+  class BookingBoard extends HTMLElement {
+    row = 0;
+    day = 3;
+
+    connectedCallback() {
+      const board = this.querySelector<HTMLElement>('[data-board]')!;
+      const mine = this.querySelector<HTMLElement>('[data-mine]')!;
+      const fix = this.querySelector<HTMLElement>('[data-fix]')!;
+      let from: { x: number; y: number } | null = null;
+
+      mine.addEventListener('pointerdown', (event) => {
+        if (event.button !== 0) return;
+        from = { x: event.clientX, y: event.clientY };
+        mine.setPointerCapture(event.pointerId);
+        this.toggleAttribute('data-dragging', true);
+        this.removeAttribute('data-clash');
+        this.lanes.forEach((lane) => lane.removeAttribute('data-hit'));
+        fix.hidden = true;
+        this.say('Drop it on any day.');
+      });
+      mine.addEventListener('pointermove', (event) => {
+        if (!from) return;
+        mine.style.transform = `translate(${event.clientX - from.x}px, ${event.clientY - from.y}px)`;
+      });
+      mine.addEventListener('pointerup', (event) => {
+        if (!from) return;
+        const column = board.clientWidth / days.length;
+        const lane = this.lanes[1].offsetTop - this.lanes[0].offsetTop;
+        const across = Math.round((event.clientX - from.x) / column);
+        const down = Math.round((event.clientY - from.y) / lane);
+        from = null;
+        this.place(this.row + down, this.day + across);
+      });
+      mine.addEventListener('pointercancel', () => {
+        from = null;
+        this.place(this.row, this.day);
+      });
+      mine.addEventListener('keydown', (event) => {
+        const step = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[event.key];
+        if (!step) return;
+        event.preventDefault();
+        this.place(this.row + step[0], this.day + step[1]);
+      });
+      fix.addEventListener('click', () => {
+        this.place(this.row, nextFreeDay(this.row, this.day));
+        mine.focus({ preventScroll: true });
+      });
+    }
+
+    get lanes() {
+      return [...this.querySelectorAll<HTMLElement>('[data-lane]')];
+    }
+
+    say(message: string) {
+      this.querySelector('[data-status]')!.textContent = message;
+    }
+
+    place(row: number, day: number) {
+      this.row = clamp(row, jobs.length - 1);
+      this.day = clamp(day, days.length - 1);
+
+      const { vehicle } = jobs[this.row];
+      const clash = isTaken(this.row, this.day);
+      const mine = this.querySelector<HTMLElement>('[data-mine]')!;
+      const fix = this.querySelector<HTMLElement>('[data-fix]')!;
+
+      this.removeAttribute('data-dragging');
+      this.toggleAttribute('data-clash', clash);
+      this.lanes.forEach((lane, i) => lane.toggleAttribute('data-hit', clash && i === this.row));
+
+      mine.style.transform = '';
+      mine.style.setProperty('--row', String(this.row));
+      mine.style.setProperty('--day', String(this.day));
+      mine.setAttribute('aria-label', `${MINE}, ${vehicle}, ${days[this.day]}. Use the arrow keys to move it.`);
+
+      fix.hidden = !clash;
+      fix.textContent = `Move to ${days[nextFreeDay(this.row, this.day)]}`;
+      this.say(clash ? `${vehicle} is already booked on ${days[this.day]}.` : `${vehicle} is free on ${days[this.day]}.`);
+    }
+  }
+
+  customElements.define('booking-board', BookingBoard);
+</script>

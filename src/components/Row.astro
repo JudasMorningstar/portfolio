@@ -1,0 +1,8 @@
+---
+// A label on the left and writing on the right. They stack on a phone.
+---
+
+<article class="flex flex-wrap gap-x-10 gap-y-1.5" {...Astro.props}>
+  <div class="w-full sm:w-60 sm:shrink-0"><slot name="label" /></div>
+  <div class="min-w-0 max-w-[600px] flex-1 basis-80"><slot /></div>
+</article>

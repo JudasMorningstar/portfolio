@@ -1,0 +1,26 @@
+---
+import type { Status } from '@/lib/posts';
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+const fill = {
+  Rough: null,
+  Building: 'M7 1.25a5.75 5.75 0 0 1 0 11.5z',
+  Done: 'M7 1.25a5.75 5.75 0 1 1 0 11.5a5.75 5.75 0 1 1 0 -11.5z',
+}[status];
+---
+
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" class="shrink-0">
+  <circle
+    cx="7"
+    cy="7"
+    r="5.75"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.5"
+    stroke-dasharray={status === 'Rough' ? '2.6 2.4' : undefined}></circle>
+  {fill && <path d={fill} fill="currentColor" />}
+</svg>

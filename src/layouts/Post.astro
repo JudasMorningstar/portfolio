@@ -1,0 +1,31 @@
+---
+import StatusMark from '@/components/StatusMark.astro';
+import Page from '@/layouts/Page.astro';
+import { longDate, type Status } from '@/lib/posts';
+
+interface Props {
+  title: string;
+  description: string;
+  status: Status;
+  updated: Date;
+  back: { href: string; label: string };
+}
+
+const { title, description, status, updated, back } = Astro.props;
+---
+
+<Page title={`${title} · Junade Mchunu`} description={description}>
+  <main>
+    <article>
+      <header class="pt-[clamp(40px,7vw,88px)] pb-[clamp(40px,5vw,64px)]">
+        <h1 class="max-w-[760px] text-[clamp(2.375rem,5.8vw,4rem)] leading-[1.1] tracking-[-0.026em]">{title}</h1>
+        <p class="mt-6 flex items-start gap-[9px] font-script text-[1.0625rem] text-ink-faint">
+          <span class="mt-[0.45em] text-ink"><StatusMark status={status} /></span>
+          <span>{status}. Last changed <time datetime={updated.toISOString().slice(0, 10)}>{longDate(updated)}</time></span>
+        </p>
+      </header>
+      <div class="prose"><slot /></div>
+    </article>
+  </main>
+  <footer class="mt-14 border-t border-line pt-8 pb-16"><a href={back.href} class="inline-block py-2.5">{back.label}</a></footer>
+</Page>

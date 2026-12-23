@@ -1,0 +1,53 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/courier-prime/700.css';
+import '@/styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  nav?: { href: string; label: string }[];
+}
+
+const { title, description, nav = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Junade Mchunu's journal" href="/rss.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#fafaf7" />
+  </head>
+  <body>
+    <div class="mx-auto max-w-[1000px] px-[clamp(20px,5vw,60px)]">
+      <header class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-6 text-base sm:py-8">
+        <a href="/" class="py-2.5 font-semibold no-underline">Junade Mchunu</a>
+        {
+          nav.length > 0 && (
+            <nav aria-label="Main" class="flex gap-x-7">
+              {nav.map(({ href, label }) => (
+                <a href={href} class="py-2.5 no-underline hover:underline">
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )
+        }
+      </header>
+      <slot />
+    </div>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-drafts/
+.astro/
+.DS_Store
+.env
+.env.*
+
+# Writing that isn't ready, or that names people who haven't read it yet.
+# This repo is public, so drafts never get committed.
+drafts/

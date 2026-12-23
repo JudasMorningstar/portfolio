@@ -1,0 +1,17 @@
+---
+import { render } from 'astro:content';
+import Post from '@/layouts/Post.astro';
+import { getJournal, hasPage } from '@/lib/posts';
+
+export async function getStaticPaths() {
+  return (await getJournal()).filter(hasPage).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { title, summary, status, date } = entry.data;
+const { Content } = await render(entry);
+---
+
+<Post {title} description={summary} {status} updated={date} back={{ href: '/#journal', label: 'Back to the journal' }}>
+  <Content />
+</Post>

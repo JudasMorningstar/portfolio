@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+@source '../../drafts';
+
+@theme {
+  --color-paper: #fafaf7;
+  --color-ink: #1a1915;
+  --color-ink-soft: #45433c;
+  --color-ink-faint: #5f5d55;
+  --color-line: #dedcd3;
+  --color-line-strong: #a5a296;
+  /* Terracotta means something is wrong. Never use it as decoration. */
+  --color-wrong: #b5451b;
+
+  /* My voice. */
+  --font-serif: 'Literata Variable', Georgia, serif;
+  /* The build log, dates and status: the typeface scripts are written in. */
+  --font-script: 'Courier Prime', Courier, monospace;
+  /* Only inside working pieces of interface. */
+  --font-interface: 'Inter Variable', system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-serif);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-size: 1.1875rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    text-decoration-color: var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .section-title {
+    font-size: clamp(2rem, 4.4vw, 2.875rem);
+    line-height: 1.12;
+    letter-spacing: -0.016em;
+  }
+
+  /* Long-form writing. Interactive pieces inside it may use the full width. */
+  .prose {
+    font-size: 1.25rem;
+    line-height: 1.68;
+  }
+  .prose > :where(p, ul, ol, blockquote, pre) {
+    max-width: 38.75rem;
+    margin-bottom: 1.1em;
+  }
+  .prose > h2 {
+    max-width: 38.75rem;
+    margin: 2.5rem 0 0.875rem;
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.014em;
+  }
+  .prose :where(ul, ol) {
+    padding-left: 1.25em;
+    list-style: revert;
+  }
+  .prose code {
+    font-family: var(--font-script);
+  }
+  .prose pre {
+    overflow-x: auto;
+  }
+}
