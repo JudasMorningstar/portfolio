@@ -1,0 +1,145 @@
+<catch-the-drone>
+  <div class="sky" aria-hidden="true">
+    <svg data-drone width="68" height="30" viewBox="0 0 68 30">
+      <path d="M12 9h44M18 9l10 9h12l10-9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+      <path d="M3 5h18M47 5h18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+      <rect x="27" y="14" width="14" height="10" rx="3" fill="currentColor"></rect>
+    </svg>
+    <div class="left" data-left></div>
+  </div>
+  <div class="foot">
+    <div role="status" data-say>The drone will hover, then drop. Catch it before it hits the floor.</div>
+    <button type="button" data-press>Start</button>
+  </div>
+</catch-the-drone>
+
+<style>
+  catch-the-drone {
+    font-family: var(--font-sans);
+    display: block;
+    margin: 2rem 0 2.5rem;
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .sky {
+    position: relative;
+    height: 220px;
+    border-bottom: 3px solid var(--color-line-strong);
+  }
+  svg {
+    margin: 0 auto;
+  }
+  /* When you catch it, pink shows the height you had left. */
+  .left {
+    position: absolute;
+    inset: auto 0 0;
+    height: 0;
+    background: var(--color-vehicles);
+  }
+  catch-the-drone:not([data-mode='save']) .left {
+    display: none;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 28px;
+    margin-top: 20px;
+    font-size: 1.1875rem;
+    line-height: 1.45;
+  }
+  [data-say] {
+    flex: 1 1 240px;
+    min-height: 2.9em;
+    align-content: center;
+  }
+  button {
+    min-width: 150px;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 8px;
+    background: var(--color-ink);
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 500;
+    touch-action: manipulation;
+  }
+  [data-mode='hit'] :is(.sky, [data-say]) {
+    border-color: var(--color-wrong);
+    color: var(--color-wrong);
+  }
+</style>
+
+<script>
+  type Mode = 'idle' | 'wait' | 'fall' | 'early' | 'hit' | 'save';
+  const FALL = 800; // ms. Most floor hits happen faster than this.
+
+  class CatchTheDrone extends HTMLElement {
+    mode: Mode = 'idle';
+    timer = 0;
+    frame = 0;
+    droppedAt = 0;
+
+    connectedCallback() {
+      this.querySelector('[data-press]')!.addEventListener('click', () => this.press());
+    }
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      cancelAnimationFrame(this.frame);
+    }
+
+    press() {
+      if (this.mode === 'wait') {
+        clearTimeout(this.timer);
+        this.show('early', 'Too soon. It was still hovering.');
+      } else if (this.mode === 'fall') {
+        const took = performance.now() - this.droppedAt;
+        if (took < FALL) {
+          const fallen = (took / FALL) ** 2;
+          this.moveTo(fallen);
+          this.querySelector<HTMLElement>('[data-left]')!.style.height = `${190 * (1 - fallen)}px`;
+          this.show('save', `Caught in ${(took / 1000).toFixed(2)} seconds, and you were waiting for it. Pink is the height you had left.`);
+        } else this.hit();
+      } else {
+        this.moveTo(0);
+        this.show('wait', 'Hovering. Wait for it.');
+        this.timer = window.setTimeout(() => this.drop(), 1200 + Math.random() * 2200);
+      }
+    }
+
+    drop() {
+      const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.droppedAt = performance.now();
+      this.show('fall', 'Dropping!');
+      const step = () => {
+        if (this.mode !== 'fall') return;
+        const p = (performance.now() - this.droppedAt) / FALL;
+        if (p >= 1) return this.hit();
+        if (!calm) this.moveTo(p * p);
+        this.frame = requestAnimationFrame(step);
+      };
+      this.frame = requestAnimationFrame(step);
+    }
+
+    hit() {
+      this.moveTo(1);
+      this.show('hit', 'Floor. That took 0.8 seconds.');
+    }
+
+    moveTo(y: number) {
+      this.querySelector<SVGElement>('[data-drone]')!.style.transform = `translateY(${y * 190}px)`;
+    }
+
+    show(mode: Mode, message: string) {
+      this.mode = mode;
+      this.dataset.mode = mode;
+      this.querySelector('[data-say]')!.textContent = message;
+      this.querySelector('[data-press]')!.textContent = mode === 'wait' || mode === 'fall' ? 'Catch it' : 'Try again';
+    }
+  }
+
+  customElements.define('catch-the-drone', CatchTheDrone);
+</script>

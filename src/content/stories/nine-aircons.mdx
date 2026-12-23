@@ -1,0 +1,63 @@
+---
+title: "Nine aircons and a drone"
+updated: 2026-12-24
+project: fpv-sensei
+summary: "I could fly in the mountains. Then I flew in a warehouse, crashed twice, and built myself an instructor."
+---
+
+import BuildLog from '@/components/BuildLog.astro';
+import CatchTheDrone from '@/components/CatchTheDrone.astro';
+import Script from '@/components/Script.astro';
+
+I crashed twice. It was dark. There were three aircons on the left wall, three on the right and three at the back, and together they made a vortex that tossed the drone all over the warehouse.
+
+Up to then, I thought I could fly.
+
+## Mountain surfing
+
+I’ve always wanted to fly planes, and to see the world the way a bird does. We travelled a lot, so when I started flying FPV, the mountains were where I wanted to be. You put on goggles and you see what the drone sees.
+
+That’s where I moved from Sport mode to Manual. The drone got faster and more nimble, and it answered my sticks. Mountain dives were way more fun.
+
+The mountains are kind to a pilot, too. Out in the open there’s enough room to correct your mistakes. I made plenty and got away with them, and my confidence grew.
+
+## Warehouse gliding
+
+A warehouse has very little room for failure. I couldn’t see much. Everything I’d normally fix with a bit of space, I now had to get right the first time. And then there was the final boss: the aircons.
+
+That’s when it hit me. I’d become confident in a skill I hadn’t mastered yet.
+
+## So I built an instructor
+
+My turns weren’t great. I kept losing height.
+
+I’d watched a lot of YouTube tutorials, especially Joshua Bardwell’s [beginner series](https://www.youtube.com/playlist?list=PLwoDb7WF6c8lCKhQOTy-Vb9LfW0VAIrTP), which he teaches in a simulator called Liftoff. A video can show you how to fly. It can’t see how you’re flying.
+
+When you learn to drive, someone experienced sits next to you. I wanted that for flying: real feedback, and one clear thing to work on. So I built fpv-sensei on the principles Bardwell teaches.
+
+Liftoff can send out live flight data: where the drone is, how it’s tilted, how fast it’s moving and what my thumbs are doing. So I started recording it. The first version only saved each flight to a file. The next ones read that file and gave me one thing to work on.
+
+<Script
+  title="Flight debrief, 50 seconds"
+  lines={['Main thing to work on: skidding turns.', 'Also seen: jerky stick movements, twice.']}
+/>
+
+Then I gave it a voice. It called out mistakes while I was flying, but most floor hits happen in less than a second. Try it.
+
+<CatchTheDrone />
+
+Now imagine hearing a word first, understanding it, and then moving your thumb. So on drills the coach stays quiet while I fly, and talks to me between runs.
+
+## Where I am now
+
+Still training. But I know what to focus on now, and I’m starting to understand my weaknesses. I want to master the drone I have before I buy or build another one.
+
+I made it for myself, but it’s open source, so [you can train with it too](https://github.com/JudasMorningstar/fpv-sensei).
+
+<BuildLog
+  changes={[
+    ['25 Nov', 'Added pilot ranks and a check for how smooth the footage is.'],
+    ['24 Nov', 'The coach now starts by itself when Liftoff opens.'],
+    ['24 Nov', 'Moved the coaching to between runs.'],
+  ]}
+/>

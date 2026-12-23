@@ -48,8 +48,6 @@
     overflow-x: clip;
     font-size: 1.1875rem;
     line-height: 1.6;
-    /* Recia's own zero looks like the letter o. */
-    font-variant-numeric: lining-nums;
   }
   h1,
   h2,

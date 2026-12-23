@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  lines: string[];
+}
+const { title, lines } = Astro.props;
+---
+
+<div class="my-9 max-w-[38.75rem] border-y border-line py-6 font-script text-lg leading-[1.6]">
+  <div class="font-bold uppercase">{title}</div>
+  {lines.map((line) => <div>{line}</div>)}
+</div>
