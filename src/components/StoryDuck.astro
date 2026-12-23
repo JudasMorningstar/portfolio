@@ -12,28 +12,36 @@ interface Props {
 
 const { name, down = '0px' } = Astro.props;
 const duck = name in scenes ? scenes[name as Scene] : crew[name as Crew];
+const height = 'height' in duck ? duck.height : 142;
 ---
 
-<div class="story-duck" style={`--down:${down}`}>
+<div class="story-duck" style={`--down:${down};--ratio:${height / duck.width}`}>
   <Duck {...duck} />
 </div>
 
 <style>
   .story-duck {
-    --duck-height: 112px;
+    --duck-height: min(112px, 160px * var(--ratio));
     --color-ink-faint: var(--color-duck);
+    --color-props: var(--color-paper);
     --color-vehicles: var(--color-paper);
     display: flex;
     justify-content: flex-end;
     margin: 2rem 0.5rem -1rem 0;
     pointer-events: none;
   }
+  /* Before a paragraph there's no heading space to stand in. */
+  .story-duck:has(+ :global(p)) {
+    margin: 0 0.5rem 1.25rem 0;
+  }
   .story-duck :global(.duck) {
     opacity: 0.6;
   }
   @media (min-width: 1000px) {
-    .story-duck {
-      --duck-height: 168px;
+    .story-duck,
+    .story-duck:has(+ :global(p)) {
+      /* 210px fits beside the text with space to spare. */
+      --duck-height: min(168px, 210px * var(--ratio));
       position: relative;
       height: 0;
       margin: 0;

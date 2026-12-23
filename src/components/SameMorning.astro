@@ -1,0 +1,178 @@
+---
+// Made up. Never use a real job here.
+const messages = [
+  ['07:12', 'Art director', 'Love the brown chair. Is it available?'],
+  ['07:15', 'Props', 'Yes, R450 each. They’ve got 6. One is damaged.'],
+  ['07:21', 'Art director', 'Great. 4 for the lounge.'],
+  ['07:40', 'Swing gang', 'Who has the gate code?'],
+  ['08:02', 'Set dresser', 'Which chair are we talking about?'],
+  ['08:05', 'Props', 'The second photo, not the one from Supplier A.'],
+  ['08:30', 'Art director', 'Actually, put them in the study.'],
+  ['09:10', 'Swing gang', 'We’re in the truck. Where are we going?'],
+];
+const facts = [
+  ['From', 'Supplier B'],
+  ['Price', 'R450 each'],
+  ['Quantity', '4 needed, 6 available, 1 damaged'],
+  ['Set', 'Study'],
+  ['Collecting', 'Swing gang, today'],
+];
+---
+
+<same-morning>
+  <div role="group" aria-label="Show the same morning as" class="tabs">
+    <button type="button" aria-pressed="true" data-tab="chat">Group chat</button>
+    <button type="button" aria-pressed="false" data-tab="list">One list</button>
+  </div>
+  <!-- Both views share one grid cell, so switching never moves the page. -->
+  <div class="views">
+    <div class="chat" data-view="chat">
+      {
+        messages.map(([time, who, text]) => (
+          <div>
+            <span>
+              {time} {who}
+            </span>
+            <span>{text}</span>
+          </div>
+        ))
+      }
+    </div>
+    <div data-view="list" data-off>
+      <div class="prop">Brown chair</div>
+      <dl>
+        {
+          facts.map(([name, value]) => (
+            <>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </>
+          ))
+        }
+        <dt>Status</dt>
+        <dd role="status" data-collected>Not collected yet</dd>
+      </dl>
+      <button type="button" class="mark" data-mark>Mark as collected</button>
+    </div>
+  </div>
+</same-morning>
+
+<style>
+  same-morning {
+    font-family: var(--font-sans);
+    display: block;
+    margin: 2rem 0 2.5rem;
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+  .tabs button[aria-pressed='true'] {
+    border-color: var(--color-ink);
+    background: #f4f3ee;
+  }
+  .views {
+    display: grid;
+  }
+  .views > div {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  [data-off] {
+    visibility: hidden;
+  }
+  .chat {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .chat > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
+  }
+  .chat span:first-child {
+    flex: 0 0 200px;
+    color: var(--color-ink-faint);
+    font-family: var(--font-script);
+  }
+  .chat span:last-child {
+    flex: 1 1 260px;
+  }
+  .prop {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    letter-spacing: -0.014em;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: minmax(90px, 140px) minmax(0, 1fr);
+    gap: 12px 24px;
+    max-width: 560px;
+    margin-top: 20px;
+  }
+  dt {
+    color: var(--color-ink-faint);
+  }
+  [data-collected] {
+    font-weight: 500;
+  }
+  [data-collected][data-done] {
+    justify-self: start;
+    padding: 0 0.3em;
+    background: var(--color-props);
+  }
+  .mark {
+    min-height: 48px;
+    margin-top: 28px;
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
+  }
+  .mark[data-done] {
+    background: #fff;
+    color: var(--color-ink);
+  }
+</style>
+
+<script>
+  class SameMorning extends HTMLElement {
+    connectedCallback() {
+      const tabs = [...this.querySelectorAll<HTMLElement>('[data-tab]')];
+      const views = [...this.querySelectorAll<HTMLElement>('[data-view]')];
+      const mark = this.querySelector<HTMLElement>('[data-mark]')!;
+
+      tabs.forEach((tab) =>
+        tab.addEventListener('click', () => {
+          tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+          views.forEach((view) => view.toggleAttribute('data-off', view.dataset.view !== tab.dataset.tab));
+        }),
+      );
+      mark.addEventListener('click', () => {
+        const done = mark.toggleAttribute('data-done');
+        mark.textContent = done ? 'Undo' : 'Mark as collected';
+        const status = this.querySelector('[data-collected]')!;
+        status.toggleAttribute('data-done', done);
+        status.textContent = done ? 'Collected' : 'Not collected yet';
+      });
+    }
+  }
+
+  customElements.define('same-morning', SameMorning);
+</script>
