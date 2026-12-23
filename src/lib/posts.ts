@@ -29,7 +29,7 @@ export async function getTimeline() {
     order: 0,
     mood: undefined,
     note: undefined,
-    href: `/stories/${id}/`,
+    href: `/journal/${id}/`,
   }));
   return [...entries, ...stories].sort((a, b) => b.date.valueOf() - a.date.valueOf() || b.order - a.order);
 }

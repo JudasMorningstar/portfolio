@@ -58,7 +58,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
             nav.map(({ href, label }) => (
               <a
                 href={href}
-                class="py-2.5 no-underline hover:underline aria-[current]:underline"
+                class:list={[
+                  'py-2.5 no-underline hover:underline aria-[current]:underline',
+                  // Inside an entry or story, show which section you're in.
+                  !href.includes('#') && Astro.url.pathname.startsWith(href) && 'underline',
+                ]}
                 aria-current={href === Astro.url.pathname ? 'page' : undefined}
               >
                 {label}

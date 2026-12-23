@@ -9,17 +9,19 @@ interface Props {
   description: string;
   project?: ProjectId;
   updated: Date;
-  back: { href: string; label: string };
 }
 
-const { title, description, updated, back } = Astro.props;
+const { title, description, updated } = Astro.props;
+const back = 'Back to the journal';
 const project = Astro.props.project && projects[Astro.props.project];
 ---
 
 <Page title={`${title} · Junade Mchunu`} description={description}>
   <main>
     <article>
-      <header class="pt-[clamp(40px,7vw,88px)] pb-[clamp(40px,5vw,64px)]">
+      <header class="pt-[clamp(16px,4vw,48px)] pb-[clamp(40px,5vw,64px)]">
+        {/* At the top for anyone who wants out early, at the bottom for anyone who read to the end. */}
+        <a href="/journal/" class="mb-[clamp(20px,4vw,40px)] inline-flex min-h-11 items-center font-sans text-[1.0625rem] font-medium">{back}</a>
         <h1 class="max-w-[760px] font-hand text-[clamp(2.625rem,6.2vw,4.25rem)] leading-[1.1] font-normal">{title}</h1>
         <p class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-1 font-hand text-xl text-ink-faint">
           {project && <span class="text-ink"><Marked as={project.mark}>{project.name}</Marked></span>}
@@ -29,5 +31,5 @@ const project = Astro.props.project && projects[Astro.props.project];
       <div class="prose"><slot /></div>
     </article>
   </main>
-  <footer class="mt-14 border-t border-line pt-8 pb-16"><a href={back.href} class="inline-block py-2.5 font-sans text-[1.0625rem] font-medium">{back.label}</a></footer>
+  <footer class="mt-14 border-t border-line pt-8 pb-16"><a href="/journal/" class="inline-flex min-h-11 items-center font-sans text-[1.0625rem] font-medium">{back}</a></footer>
 </Page>

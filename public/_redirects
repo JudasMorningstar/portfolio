@@ -1,0 +1,2 @@
+# Stories used to live at /stories/. Keep old links working.
+/stories/* /journal/:splat 301

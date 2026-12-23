@@ -60,7 +60,7 @@ const stories = await getStories();
                 <p class="text-ink-soft sm:pt-0.5">{about}</p>
                 {story && (
                   <p class="mt-2">
-                    How it started: <a href={`/stories/${story.id}/`}>{story.data.title}</a>
+                    How it started: <a href={`/journal/${story.id}/`}>{story.data.title}</a>
                   </p>
                 )}
                 {id === 'proplens' && (

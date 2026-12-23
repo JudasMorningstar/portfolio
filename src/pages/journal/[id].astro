@@ -2,18 +2,29 @@
 import { render } from 'astro:content';
 import MoodDuck from '@/components/MoodDuck.astro';
 import Post from '@/layouts/Post.astro';
-import { getJournal, hasPage } from '@/lib/posts';
+import { getJournal, getStories, hasPage } from '@/lib/posts';
 
+// Entries and stories share /journal/, so two of them can't have the same file name.
 export async function getStaticPaths() {
-  return (await getJournal()).filter(hasPage).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+  const entries = (await getJournal()).filter(hasPage).map((post) => ({ params: { id: post.id }, props: { post } }));
+  const stories = (await getStories()).map((post) => ({ params: { id: post.id }, props: { post } }));
+  const all = [...entries, ...stories];
+  const taken = new Set<string>();
+  for (const { params } of all) {
+    if (taken.has(params.id)) throw new Error(`An entry and a story are both called “${params.id}”. Rename one.`);
+    taken.add(params.id);
+  }
+  return all;
 }
 
-const { entry } = Astro.props;
-const { title, summary, project, date, mood, note } = entry.data;
-const { Content } = await render(entry);
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, summary, project } = post.data;
+const updated = post.collection === 'stories' ? post.data.updated : post.data.date;
+const mood = post.collection === 'journal' ? post.data : undefined;
 ---
 
-<Post {title} description={summary} {project} updated={date} back={{ href: '/journal/', label: 'Back to the journal' }}>
-  {mood && <div class="mb-10"><MoodDuck {mood} {note} {project} /></div>}
+<Post {title} description={summary} {project} {updated}>
+  {mood?.mood && <div class="mb-10"><MoodDuck mood={mood.mood} note={mood.note} {project} /></div>}
   <Content />
 </Post>
