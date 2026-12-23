@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
     title: entry.data.title,
     description: entry.data.summary,
     pubDate: entry.data.date,
-    link: hasPage(entry) ? `/journal/${entry.id}/` : `/#${entry.id}`,
+    link: hasPage(entry) ? `/journal/${entry.id}/` : `/journal/#${entry.id}`,
   }));
   const stories = (await getStories()).map((story) => ({
     title: story.data.title,

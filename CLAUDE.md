@@ -13,7 +13,8 @@ Junade's portfolio, kept as a journal. It should feel like him, not like a digit
 ## Every element needs a reason
 
 - Before adding anything, say in one sentence what it does for the reader. If you can't, leave it out.
-- Say each thing once. A project's story sits beside the project, not in a section of its own.
+- Say each thing once. A project's story is linked beside the project and listed in the journal, not in a section of its own.
+- The homepage shows the latest three journal entries. `/journal/` shows everything, stories included. Link a title only when there’s a page to open.
 - Don't add controls before there's enough to control. No filters or search for a handful of entries.
 - Label only what needs it: unfinished entries get a label, finished ones don't.
 - No decorative icons, badges, gradients, stat counters, skill bars, logo walls or scroll animations.
@@ -39,9 +40,9 @@ Colours come from script breakdowns, where each kind of thing has its own highli
 ## Type says who is speaking
 
 - **Recia**: Junade. Everything he says in sentences.
-- **General Sans**: headings, his name, the menu, and working pieces of interface.
-- **Courier Prime**, the typeface of scripts: dates, project marks, status, build logs.
-- **Excalifont**, Junade’s handwriting: margin notes and the few words beside a mood duck. Never whole paragraphs.
+- **General Sans**: headings outside the journal, his name, the menu, links that stand alone, and working pieces of interface.
+- **Excalifont**, Junade’s handwriting. In the journal and its stories: titles, dates, project marks and status. Also margin notes and the few words beside a mood duck. Never whole paragraphs: his sentences stay in Recia.
+- **Courier Prime**, the typeface of scripts: build logs, and nothing else that isn’t a log or a script.
 
 Don't add another typeface.
 

@@ -6,7 +6,6 @@ import Journal from '@/components/Journal.astro';
 import Marked from '@/components/Marked.astro';
 import Row from '@/components/Row.astro';
 import Page from '@/layouts/Page.astro';
-import { showDrafts } from '@/lib/drafts';
 import { getStories } from '@/lib/posts';
 import { email, github, linkedin, projectIds, projects } from '@/lib/site';
 
@@ -16,12 +15,6 @@ const stories = await getStories();
 <Page
   title="Junade Mchunu"
   description="I fix things that aren’t working, mostly with software. A journal of what I’m making, and why."
-  nav={[
-    { href: '#work', label: 'Work' },
-    { href: '#journal', label: 'Journal' },
-    { href: '#contact', label: 'Contact' },
-    ...(showDrafts ? [{ href: '/ducks/', label: 'Ducks' }] : []),
-  ]}
 >
   <main>
     <section class="relative isolate pt-[clamp(48px,9vw,112px)] pb-[clamp(56px,7vw,88px)]">
@@ -37,7 +30,7 @@ const stories = await getStories();
       <p class="mt-5 max-w-[620px] text-[clamp(1.25rem,2vw,1.4375rem)] leading-normal text-ink-soft">
         I work remotely from Johannesburg, on contract or <span class="whitespace-nowrap">part-time</span>. The rest of the time I’m on film sets.
       </p>
-      <p class="mt-7"><a href={`mailto:${email}`} class="text-[1.0625rem] font-medium">Email me about a project</a></p>
+      <p class="mt-7"><a href={`mailto:${email}`} class="font-sans text-[1.0625rem] font-medium">Email me about a project</a></p>
     </section>
 
     <DuckLine crew={['lamp', 'pilot', 'picture', 'headphones']} />
@@ -95,7 +88,11 @@ const stories = await getStories();
       <BackgroundDuck name="nervous" where="margin" turn={16} style="right:calc(100% + 28px);top:42%" />
       <BackgroundDuck name="surprised" where="margin" turn={165} style="left:calc(100% + 28px);top:74%" />
       <BackgroundDuck name="curious" where="gap" turn={-12} style="right:0;top:clamp(8px,2.4vw,32px);--duck-height:clamp(56px,15vw,92px)" />
-      <Journal />
+      <h2 class="journal-title">Journal</h2>
+      <p class="mt-3.5 max-w-[600px] text-ink-soft">
+        My old portfolios felt like a digital CV. I had too many interests to fit on one. So this is a journal.
+      </p>
+      <Journal latest={3} />
     </section>
   </main>
 
@@ -108,8 +105,8 @@ const stories = await getStories();
       That’s usually where the good software starts. I work remotely in React, React Native and TypeScript, and my hours
       overlap with Europe.
     </p>
-    <p class="mt-4 text-2xl"><a class="inline-block py-1.5" href={`mailto:${email}`}>{email}</a></p>
-    <div class="mt-14 flex flex-wrap gap-x-7 text-base">
+    <p class="mt-4 font-sans text-2xl"><a class="inline-block py-1.5" href={`mailto:${email}`}>{email}</a></p>
+    <div class="mt-14 flex flex-wrap gap-x-7 font-sans text-base">
       <a href={linkedin} class="py-2.5">LinkedIn</a>
       <a href={github} class="py-2.5">GitHub</a>
     </div>

@@ -12,7 +12,7 @@ export const projects = {
   proplens: {
     name: 'Proplens',
     mark: 'props',
-    href: undefined,
+    href: 'https://www.proplens.art/',
     about:
       'Prop and asset management for film and TV art departments. I lead development of the web app, mobile app and API.',
   },

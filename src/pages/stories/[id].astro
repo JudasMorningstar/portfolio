@@ -12,6 +12,6 @@ const { title, summary, project, updated } = story.data;
 const { Content } = await render(story);
 ---
 
-<Post {title} description={summary} {project} {updated} back={{ href: '/#work', label: 'What I’m making' }}>
+<Post {title} description={summary} {project} {updated} back={{ href: '/journal/', label: 'Back to the journal' }}>
   <Content />
 </Post>

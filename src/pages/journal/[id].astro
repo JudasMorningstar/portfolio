@@ -13,7 +13,7 @@ const { title, summary, project, date, mood, note } = entry.data;
 const { Content } = await render(entry);
 ---
 
-<Post {title} description={summary} {project} updated={date} back={{ href: '/#journal', label: 'Back to the journal' }}>
+<Post {title} description={summary} {project} updated={date} back={{ href: '/journal/', label: 'Back to the journal' }}>
   {mood && <div class="mb-10"><MoodDuck {mood} {note} {project} /></div>}
   <Content />
 </Post>

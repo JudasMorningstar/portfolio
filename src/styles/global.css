@@ -29,9 +29,9 @@
   --font-serif: Recia, Georgia, serif;
   /* Headings, my name, the menu, and working pieces of interface. */
   --font-sans: 'General Sans', system-ui, sans-serif;
-  /* The build log, dates and status: the typeface scripts are written in. */
+  /* The build log: the typeface scripts are written in. */
   --font-script: 'Courier Prime', Courier, monospace;
-  /* My handwriting, for a few words at a time. */
+  /* My handwriting: titles, dates and labels in the journal, and notes. Never whole paragraphs. */
   --font-hand: Excalifont, 'Comic Sans MS', cursive;
 }
 
@@ -48,6 +48,8 @@
     overflow-x: clip;
     font-size: 1.1875rem;
     line-height: 1.6;
+    /* Recia's own zero looks like the letter o. */
+    font-variant-numeric: lining-nums;
   }
   h1,
   h2,
@@ -103,6 +105,13 @@
     letter-spacing: -0.016em;
   }
 
+  .journal-title {
+    font-family: var(--font-hand);
+    font-size: clamp(2.75rem, 6vw, 3.75rem);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
   /* Long-form writing. Interactive pieces inside it may use the full width. */
   .prose {
     font-size: 1.25rem;
@@ -114,10 +123,11 @@
   }
   .prose > h2 {
     max-width: 38.75rem;
-    margin: 2.5rem 0 0.875rem;
-    font-size: 1.75rem;
-    line-height: 1.25;
-    letter-spacing: -0.014em;
+    margin: 2.5rem 0 0.75rem;
+    font-family: var(--font-hand);
+    font-size: 2rem;
+    font-weight: 400;
+    line-height: 1.2;
   }
   .prose :where(ul, ol) {
     padding-left: 1.25em;
