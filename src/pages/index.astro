@@ -1,5 +1,6 @@
 ---
 import BookingBoard from '@/components/BookingBoard.astro';
+import DuckLine from '@/components/DuckLine.astro';
 import Journal from '@/components/Journal.astro';
 import Marked from '@/components/Marked.astro';
 import Row from '@/components/Row.astro';
@@ -31,7 +32,7 @@ const stories = await getStories();
       <p class="mt-7"><a href={`mailto:${email}`} class="text-[1.0625rem] font-medium">Email me about a project</a></p>
     </section>
 
-    <section class="pb-[clamp(72px,9vw,112px)]">
+    <section class="pb-[clamp(44px,5vw,64px)]">
       <h2 class="section-title">Try booking the same van twice.</h2>
       <p class="mt-4 mb-8 max-w-[620px] text-ink-soft">
         On a shoot, one double-booked van can hold up a whole set. This is how Proplens catches it. Drag “Return
@@ -40,7 +41,8 @@ const stories = await getStories();
       <BookingBoard />
     </section>
 
-    <section id="work" class="border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9vw,112px)]">
+    <DuckLine crew={['lamp', 'pilot', 'picture', 'headphones']} />
+    <section id="work" class="pt-[clamp(48px,6vw,72px)] pb-[clamp(44px,5vw,64px)]">
       <h2 class="section-title">What I’m making</h2>
       <p class="mt-3.5 max-w-[600px] text-ink-soft">
         When we break down a script, <Marked as="props">props</Marked> are marked purple, <Marked as="vehicles"
@@ -71,12 +73,14 @@ const stories = await getStories();
       </div>
     </section>
 
-    <section id="journal" class="border-t border-line pt-[clamp(56px,7vw,88px)] pb-[clamp(72px,9vw,112px)]">
+    <DuckLine crew={['asleep']} />
+    <section id="journal" class="pt-[clamp(48px,6vw,72px)] pb-[clamp(44px,5vw,64px)]">
       <Journal />
     </section>
   </main>
 
-  <footer id="contact" class="border-t border-line pt-[clamp(56px,7vw,88px)] pb-14">
+  <DuckLine crew={['notes']} />
+  <footer id="contact" class="pt-[clamp(48px,6vw,72px)] pb-14">
     <h2 class="section-title">Tell me what isn’t working.</h2>
     <p class="mt-3.5 max-w-[560px] text-ink-soft">
       That’s usually where the good software starts. My hours overlap with Europe.

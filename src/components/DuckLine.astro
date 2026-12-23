@@ -1,0 +1,46 @@
+---
+// The line between two sections, with ducks standing on it.
+import { ducks, type Duck } from '@/lib/ducks';
+
+interface Props {
+  crew: Duck[];
+}
+
+const { crew } = Astro.props;
+---
+
+<div class="line-up" aria-hidden="true">
+  {
+    crew.map((name) => (
+      <svg viewBox={`0 -132 ${ducks[name].width} 132`} set:html={ducks[name].art} />
+    ))
+  }
+</div>
+
+<style is:global>
+  .line-up {
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(8px, 1.6vw, 20px);
+    padding-right: clamp(0px, 0.8vw, 8px);
+    border-bottom: 1.5px solid var(--color-line-duck);
+  }
+  .line-up svg {
+    height: clamp(56px, 17.5vw, 79px);
+    overflow: visible;
+  }
+  .line-up path {
+    fill: var(--color-paper);
+    stroke: var(--color-ink-faint);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .line-up .line {
+    fill: none;
+  }
+  .line-up .dot {
+    fill: var(--color-ink-faint);
+  }
+</style>

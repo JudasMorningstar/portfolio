@@ -38,6 +38,21 @@ Colours come from script breakdowns, where each kind of thing has its own highli
 
 Don't add another typeface.
 
+## The duck crew
+
+Six original line ducks stand on the lines between homepage sections. They're the quiet joke of the site, and each has a job:
+
+| Duck | Job |
+| --- | --- |
+| `lamp`, `pilot`, `picture`, `headphones` | One per project, in the order of the project list |
+| `asleep` | Above the journal |
+| `notes` | Above “Tell me what isn’t working”: the rubber duck you explain a bug to |
+
+- Keep them small, grey and still. Never put them behind writing or use them as wallpaper.
+- Colour only what a duck carries, and only in its project's colour.
+- A new project gets a new duck. Keep the same body, dot eyes, bean beak and head curl, and draw it from scratch. Never trace someone else's art.
+- The art is in `src/lib/ducks.ts`. Place ducks with `<DuckLine>`.
+
 ## Interactive pieces
 
 - Build one only when using it explains something better than a sentence would.
