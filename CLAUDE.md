@@ -3,6 +3,13 @@
 Junade's portfolio, kept as a journal. It should feel like him, not like a digital CV.
 "Design is how it works" is the test for every change.
 
+## Who the site is about
+
+- Junade fixes things that aren’t working, mostly with software. Film is part of his life, not the whole pitch.
+- Proplens is one project among equals. Its story and van booking stay beside it, never at the top of the page.
+- He works remotely, on contract or part-time, and freelances in film the rest of the time.
+- Introduce him plainly: who he is, what he’s making now, how he works. No slogans.
+
 ## Every element needs a reason
 
 - Before adding anything, say in one sentence what it does for the reader. If you can't, leave it out.
@@ -27,16 +34,22 @@ Colours come from script breakdowns, where each kind of thing has its own highli
 - Mark a project's name with `<Marked>`. Take its colour from `projects` in `src/lib/site.ts`; don't hard-code it.
 - Inside an interactive piece, a project's colour may show state: yours to move, done, height left.
 - A new project takes the breakdown colour of what it deals with. If none fits, ask. Don't invent a meaning.
-- Everything else is ink on paper, apart from the faint peach outline of the background ducks, which means nothing. Never let colour be the only signal: put it in words too.
+- Everything else is ink on paper, apart from the faint peach outline of the background ducks, which means nothing, and the logo’s beak. Never let colour be the only signal: put it in words too.
 
 ## Type says who is speaking
 
-- **Literata**: Junade.
+- **Recia**: Junade. Everything he says in sentences.
+- **General Sans**: headings, his name, the menu, and working pieces of interface.
 - **Courier Prime**, the typeface of scripts: dates, project marks, status, build logs.
-- **Inter**: only inside a working piece of interface.
 - **Excalifont**, Junade’s handwriting: margin notes and the few words beside a mood duck. Never whole paragraphs.
 
 Don't add another typeface.
+
+Recia and General Sans load from Fontshare in `src/layouts/Page.astro`. Their licence doesn't allow sharing the font files, so never commit them here.
+
+## The logo
+
+A duck shaped like a J. Same shape, two weights: outline beside his name (`Logo.astro`), solid in the browser tab (`public/favicon.svg`). Its beak is always the peach `duck` colour, never a project’s colour.
 
 ## The ducks
 

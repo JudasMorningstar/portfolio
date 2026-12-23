@@ -1,8 +1,7 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/literata/opsz.css';
 import '@fontsource/courier-prime/400.css';
 import '@fontsource/courier-prime/700.css';
+import Logo from '@/components/Logo.astro';
 import '@/styles/global.css';
 
 interface Props {
@@ -12,6 +11,12 @@ interface Props {
 }
 
 const { title, description, nav = [] } = Astro.props;
+
+// Fontshare's licence doesn't allow its font files in a public repo, so they load from its own service.
+// One request per family: it answers a combined request with the first family only.
+const fonts = ['general-sans@400,500,600', 'recia@400,401,500'].map(
+  (family) => `https://api.fontshare.com/v2/css?f[]=${family}&display=swap`,
+);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
@@ -30,14 +35,21 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#fafaf7" />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    {/* print, then all: the page never waits for Fontshare. If it's down, the backup fonts stay. */}
+    {fonts.map((href) => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
+    <noscript set:html={fonts.map((href) => `<link rel="stylesheet" href="${href}">`).join('')} />
   </head>
   <body>
     <div class="mx-auto max-w-[1000px] px-[clamp(20px,5vw,60px)]">
-      <header class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 py-6 text-base sm:py-8">
-        <a href="/" class="py-2.5 font-semibold no-underline">Junade Mchunu</a>
+      <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 py-6 text-base sm:py-8">
+        <a href="/" class="flex items-center gap-3 py-1 font-sans text-[1.0625rem] font-medium no-underline">
+          <Logo />Junade Mchunu
+        </a>
         {
           nav.length > 0 && (
-            <nav aria-label="Main" class="flex gap-x-7">
+            <nav aria-label="Main" class="flex gap-x-7 font-sans">
               {nav.map(({ href, label }) => (
                 <a href={href} class="py-2.5 no-underline hover:underline">
                   {label}

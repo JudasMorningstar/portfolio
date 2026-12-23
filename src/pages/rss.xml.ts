@@ -18,7 +18,7 @@ export async function GET(context: APIContext) {
 
   return rss({
     title: 'Junade Mchunu',
-    description: 'I work on film sets, and I build software for the people on them.',
+    description: 'I fix things that aren’t working, mostly with software.',
     site: context.site!,
     trailingSlash: false,
     items: [...journal, ...stories].sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf()),

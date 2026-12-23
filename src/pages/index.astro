@@ -15,7 +15,7 @@ const stories = await getStories();
 
 <Page
   title="Junade Mchunu"
-  description="I work on film sets, and I build software for the people on them. A journal of what I’m making."
+  description="I fix things that aren’t working, mostly with software. A journal of what I’m making, and why."
   nav={[
     { href: '#work', label: 'Work' },
     { href: '#journal', label: 'Journal' },
@@ -24,34 +24,28 @@ const stories = await getStories();
   ]}
 >
   <main>
-    <section class="relative isolate pt-[clamp(48px,9vw,112px)] pb-[clamp(72px,10vw,128px)]">
+    <section class="relative isolate pt-[clamp(48px,9vw,112px)] pb-[clamp(56px,7vw,88px)]">
       <BackgroundDuck name="excited" where="margin" turn={12} style="left:calc(100% - 60px);top:16%;--duck-height:170px" />
       <BackgroundDuck name="coffee" where="margin" turn={-14} style="right:calc(100% + 28px);top:66%" />
       <h1 class="max-w-[820px] text-[clamp(2.25rem,5.4vw,3.75rem)] leading-[1.14] tracking-[-0.024em]">
-        I work on film sets, and I build software for the people on them.
+        I’m Junade. I fix things that aren’t working, mostly with software.
       </h1>
       <p class="mt-7 max-w-[620px] text-[clamp(1.25rem,2vw,1.4375rem)] leading-normal text-ink-soft">
-        I’m a React, React Native and TypeScript developer in Johannesburg, and co-founder of Proplens. I’m open to
-        contract and part-time work.
+        Right now that’s Proplens, which keeps track of props for film and TV crews. I also built fpv-sensei, a flight
+        coach, because I was scared to fly my own drone.
+      </p>
+      <p class="mt-5 max-w-[620px] text-[clamp(1.25rem,2vw,1.4375rem)] leading-normal text-ink-soft">
+        I work remotely from Johannesburg, on contract or <span class="whitespace-nowrap">part-time</span>. The rest of the time I’m on film sets.
       </p>
       <p class="mt-7"><a href={`mailto:${email}`} class="text-[1.0625rem] font-medium">Email me about a project</a></p>
     </section>
 
-    <section class="relative isolate pb-[clamp(44px,5vw,64px)]">
-      <BackgroundDuck name="stuck" where="margin" turn={170} style="right:calc(100% + 28px);top:12%" />
-      <BackgroundDuck name="asleep" where="margin" turn={84} style="left:calc(100% + 28px);top:46%" />
-      <h2 class="section-title">Try booking the same van twice.</h2>
-      <p class="mt-4 mb-8 max-w-[620px] text-ink-soft">
-        On a shoot, one double-booked van can hold up a whole set. This is how Proplens catches it. Drag “Return
-        lamps” onto Monday.
-      </p>
-      <BookingBoard />
-    </section>
-
     <DuckLine crew={['lamp', 'pilot', 'picture', 'headphones']} />
     <section id="work" class="relative isolate pt-[clamp(48px,6vw,72px)] pb-[clamp(44px,5vw,64px)]">
-      <BackgroundDuck name="idea" where="margin" turn={-26} style="right:calc(100% + 28px);top:26%;--duck-height:150px" />
-      <BackgroundDuck name="angry" where="margin" turn={-12} style="left:calc(100% + 20px);top:62%;--duck-height:100px" />
+      <BackgroundDuck name="idea" where="margin" turn={-26} style="right:calc(100% + 28px);top:16%;--duck-height:150px" />
+      <BackgroundDuck name="asleep" where="margin" turn={84} style="left:calc(100% + 28px);top:34%" />
+      <BackgroundDuck name="stuck" where="margin" turn={170} style="right:calc(100% + 28px);top:58%" />
+      <BackgroundDuck name="angry" where="margin" turn={-12} style="left:calc(100% + 20px);top:78%;--duck-height:100px" />
       <BackgroundDuck name="excited" where="gap" turn={14} style="right:-4px;top:clamp(8px,2.4vw,24px);--duck-height:clamp(50px,14vw,92px)" />
       <h2 class="section-title">What I’m making</h2>
       <p class="mt-3.5 max-w-[600px] text-ink-soft">
@@ -76,6 +70,18 @@ const stories = await getStories();
                     How it started: <a href={`/stories/${story.id}/`}>{story.data.title}</a>
                   </p>
                 )}
+                {id === 'proplens' && (
+                  <div class="mt-8">
+                    <h4 class="text-[1.4375rem] leading-[1.3] font-medium tracking-[-0.008em]">
+                      Try booking the same van twice.
+                    </h4>
+                    <p class="mt-1.5 mb-5 text-ink-soft">
+                      One double-booked van can hold up a whole set. This is how Proplens catches it. Drag “Return lamps”
+                      onto Monday.
+                    </p>
+                    <BookingBoard />
+                  </div>
+                )}
               </Row>
             );
           })
@@ -99,7 +105,8 @@ const stories = await getStories();
       <BackgroundDuck name="stuck" where="gap" turn={-14} style="right:0;bottom:28px;--duck-height:84px" />
     <h2 class="section-title">Tell me what isn’t working.</h2>
     <p class="mt-3.5 max-w-[560px] text-ink-soft">
-      That’s usually where the good software starts. My hours overlap with Europe.
+      That’s usually where the good software starts. I work remotely in React, React Native and TypeScript, and my hours
+      overlap with Europe.
     </p>
     <p class="mt-4 text-2xl"><a class="inline-block py-1.5" href={`mailto:${email}`}>{email}</a></p>
     <div class="mt-14 flex flex-wrap gap-x-7 text-base">

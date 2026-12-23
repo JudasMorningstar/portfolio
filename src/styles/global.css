@@ -13,7 +13,7 @@
   --color-ink-soft: #45433c;
   --color-ink-faint: #5f5d55;
   --color-line: #dedcd3;
-  /* The outline of background ducks. BackgroundDuck.astro fades it. */
+  /* The outline of background ducks, which BackgroundDuck.astro fades, and the logo's beak. */
   --color-duck: #ffd297;
   --color-line-duck: #c9c6ba;
   --color-line-strong: #a5a296;
@@ -26,13 +26,13 @@
   --color-wrong: #b5451b;
 
   /* My voice. */
-  --font-serif: 'Literata Variable', Georgia, serif;
+  --font-serif: Recia, Georgia, serif;
+  /* Headings, my name, the menu, and working pieces of interface. */
+  --font-sans: 'General Sans', system-ui, sans-serif;
   /* The build log, dates and status: the typeface scripts are written in. */
   --font-script: 'Courier Prime', Courier, monospace;
   /* My handwriting, for a few words at a time. */
   --font-hand: Excalifont, 'Comic Sans MS', cursive;
-  /* Only inside working pieces of interface. */
-  --font-interface: 'Inter Variable', system-ui, sans-serif;
 }
 
 @layer base {
@@ -48,6 +48,13 @@
     overflow-x: clip;
     font-size: 1.1875rem;
     line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 500;
   }
   h1,
   h2 {
@@ -109,7 +116,6 @@
     max-width: 38.75rem;
     margin: 2.5rem 0 0.875rem;
     font-size: 1.75rem;
-    font-weight: 500;
     line-height: 1.25;
     letter-spacing: -0.014em;
   }
