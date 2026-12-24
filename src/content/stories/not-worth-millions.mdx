@@ -1,0 +1,71 @@
+---
+title: "Not worth millions yet"
+updated: 2026-12-24
+project: art-spaza
+summary: "Not every artwork is worth millions yet. That doesn’t mean it isn’t beautiful. So we built those artists a shop."
+---
+
+import StoryDuck from '@/components/StoryDuck.astro';
+import Artworks from '@/components/Artworks.astro';
+import greenCap from '@/assets/art/green-cap.webp';
+import rooster from '@/assets/art/rooster.webp';
+import sign from '@/assets/art/art-spaza-sign.webp';
+import sunset from '@/assets/art/sunset.webp';
+
+I paint for myself. It’s how I express myself, and there’s a sense of calm in it. It takes my mind off things.
+
+These are some of mine. The one in the cap is me.
+
+<Artworks
+  works={[
+    { image: greenCap, alt: 'A self-portrait of Junade in profile, with braids and a green and white cap, against a teal background.' },
+    { image: sunset, alt: 'An orange sunset over the sea, with the sun reflected in the water.' },
+    { image: rooster, alt: 'A cartoon rooster with huge bulging eyes, screaming.', onPaper: true },
+  ]}
+/>
+
+I’ve never tried to sell any of it. But some artists need to sell their work, and that’s how I got involved in this.
+
+I’d just finished an online store for Alex Pitsillis, a wildlife photographer, when he asked me to build another one. This one wasn’t for him.
+
+<StoryDuck name="climb" down="20px" />
+
+## The barrier was too high
+
+Alex was mentoring a young South African artist. The work was great. Getting it to the right clients was the hard part, because that took money he didn’t have.
+
+And he wasn’t the only one. There were more artists like him.
+
+Not every artwork is worth millions yet. That doesn’t mean it isn’t beautiful. So we wanted to lower the barrier.
+
+## A spaza for art
+
+A spaza is a small neighbourhood shop, often run from someone’s home. Ours would sell art.
+
+<div class="my-8 min-[1000px]:relative min-[1000px]:my-0 min-[1000px]:h-0">
+  <img src={sign.src} width={sign.width} height={sign.height} alt="A black and white drawing of a small wooden shop with Art Spaza written above its hatch, on an orange background." loading="lazy" decoding="async" class="h-auto w-full max-w-[20rem] min-[1000px]:absolute min-[1000px]:-top-32 min-[1000px]:right-0 min-[1000px]:w-[210px]" />
+</div>
+
+Every artist had a dashboard to list their work and follow their sales. They could bring us a piece to package and ship, or ship it themselves.
+
+<StoryDuck name="parcels" down="40px" />
+
+## More than we had to give
+
+Artists joined, and they were eager. But the platform wasn’t completely ready, and it needed more marketing. Not a single piece sold.
+
+Fine art is complicated too. There are a lot of steps between someone buying an artwork and it arriving at their door. Alex felt we needed a sponsor to help empower these artists, so we kept looking for one.
+
+It needed more time and money than we had to give. Life got busy for both of us, and the project was eventually abandoned.
+
+I was disappointed. I wanted to see where it would go, and I was prepared to take it there.
+
+<StoryDuck name="hatch" down="40px" />
+
+## The artist runs the shop
+
+I still believe in it. Artists need a marketplace for their work, and it should be as affordable as possible.
+
+But next time, the artist controls everything, from uploading the work to getting it into the buyer’s hands. They tell the real story behind each piece themselves. And because they deal with their own customers, they learn the business side too.
+
+I’m going to rebuild it, and this time it will be open source.
