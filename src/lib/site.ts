@@ -26,7 +26,7 @@ export const projects = {
     name: 'The Art Spaza',
     mark: 'dressing',
     href: undefined,
-    about: 'An online art marketplace I built with photographer Alex Pitsilis, with a dashboard for each artist.',
+    about: 'An online art marketplace I built with photographer Alex Pitsillis, with a dashboard for each artist.',
   },
   'open-citadel': {
     name: 'Open Citadel',
