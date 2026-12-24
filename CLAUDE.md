@@ -78,6 +78,12 @@ Original line ducks are the personality of the site. All of them live in `src/li
 
 Keep them small and still. Colour only what a duck carries, in its project’s colour. Terracotta marks what’s wrong: the angry duck’s sparks, the lost duck’s cross.
 
+## Link previews
+
+- What people see when a link is shared: 1200 × 630 pictures in `src/assets/previews/`, named after the story's file. Anything without one uses `site.png`.
+- Paper background, the title in Excalifont, the story's own duck in ink, the logo and the project's mark. The title must still be readable at 340px wide.
+- A new story needs a new preview. If a title changes, its preview changes too.
+
 ## Interactive pieces
 
 - Build one only when using it explains something better than a sentence would.

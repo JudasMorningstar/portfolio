@@ -24,7 +24,7 @@ const updated = post.collection === 'stories' ? post.data.updated : post.data.da
 const mood = post.collection === 'journal' ? post.data : undefined;
 ---
 
-<Post {title} description={summary} {project} {updated}>
+<Post {title} description={summary} {project} {updated} id={post.id}>
   {mood?.mood && <div class="mb-10"><MoodDuck mood={mood.mood} note={mood.note} {project} /></div>}
   <Content />
 </Post>

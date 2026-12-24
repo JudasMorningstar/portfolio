@@ -9,14 +9,16 @@ interface Props {
   description: string;
   project?: ProjectId;
   updated: Date;
+  /** Names its link preview. */
+  id: string;
 }
 
-const { title, description, updated } = Astro.props;
+const { title, description, updated, id } = Astro.props;
 const back = 'Back to the journal';
 const project = Astro.props.project && projects[Astro.props.project];
 ---
 
-<Page title={`${title} · Junade Mchunu`} description={description}>
+<Page title={`${title} · Junade Mchunu`} description={description} preview={id}>
   <main>
     <article>
       <header class="pt-[clamp(16px,4vw,48px)] pb-[clamp(40px,5vw,64px)]">
