@@ -1,0 +1,161 @@
+---
+import { counts, facetLabels, facets, props, search, summary, values } from '@/lib/prop-search';
+
+const start = 'brown chairs';
+const found = search(start, {});
+---
+
+<prop-search>
+  <label class="field">
+    <span>Search the props</span>
+    <input type="search" value={start} autocomplete="off" spellcheck="false" data-query />
+  </label>
+  <div class="filters">
+    {
+      facets.map((facet) => {
+        const left = counts(start, {}, facet);
+        return (
+          <label class="field">
+            <span>{facetLabels[facet]}</span>
+            <select data-facet={facet}>
+              <option value="">Any</option>
+              {values(facet).map((value) => (
+                <option value={value} disabled={!left.get(value)}>
+                  {value} ({left.get(value)})
+                </option>
+              ))}
+            </select>
+          </label>
+        );
+      })
+    }
+  </div>
+  <p role="status" class="status" data-status>{summary(found)}</p>
+  <!-- A fixed height, so the page never moves as results come and go. -->
+  <ul class="results" tabindex="0" aria-label="Matching props">
+    {
+      props.map((prop, i) => (
+        <li data-prop={i} hidden={!found.includes(i)}>
+          <span class="name">{prop.name}</span>
+          <span class="meta">
+            {prop.count} · {prop.colour}, {prop.material.toLowerCase()} · {prop.condition} · {prop.supplier} · {prop.status}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</prop-search>
+
+<style>
+  prop-search {
+    display: block;
+    padding: clamp(16px, 3vw, 32px);
+    border: 1px solid var(--color-line);
+    border-radius: 12px;
+    background: #fff;
+    font: 1.0625rem/1.45 var(--font-sans);
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .field span {
+    color: var(--color-ink-faint);
+    font-size: 0.9375rem;
+  }
+  input,
+  select {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--color-ink);
+    font: inherit;
+  }
+  input {
+    font-size: 1.1875rem;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (min-width: 720px) {
+    .filters {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .status {
+    min-height: 1.45em;
+    margin-top: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-line);
+    font-weight: 500;
+  }
+  .results {
+    height: 300px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .results li {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .results li[hidden] {
+    display: none;
+  }
+  .name {
+    font-weight: 500;
+  }
+  .meta {
+    color: var(--color-ink-faint);
+    font-size: 0.9375rem;
+  }
+</style>
+
+<script>
+  import { counts, facets, search, summary, type Picked } from '@/lib/prop-search';
+
+  class PropSearch extends HTMLElement {
+    connectedCallback() {
+      const query = this.querySelector<HTMLInputElement>('[data-query]')!;
+      const selects = [...this.querySelectorAll<HTMLSelectElement>('[data-facet]')];
+      const items = [...this.querySelectorAll<HTMLElement>('[data-prop]')];
+      const status = this.querySelector('[data-status]')!;
+      let wait = 0;
+
+      const update = () => {
+        const picked: Picked = Object.fromEntries(selects.map((select) => [select.dataset.facet, select.value || undefined]));
+        const found = search(query.value, picked);
+        items.forEach((item, i) => (item.hidden = !found.includes(i)));
+        status.textContent = summary(found);
+        facets.forEach((facet, f) => {
+          const left = counts(query.value, picked, facet);
+          for (const option of selects[f].options) {
+            if (!option.value) continue;
+            const n = left.get(option.value) ?? 0;
+            option.textContent = `${option.value} (${n})`;
+            // Never disable the one that's picked, or there's no way to see it.
+            option.disabled = n === 0 && option.value !== selects[f].value;
+          }
+        });
+      };
+
+      // Wait for a pause in typing, so a screen reader isn't told about every letter.
+      query.addEventListener('input', () => {
+        clearTimeout(wait);
+        wait = window.setTimeout(update, 250);
+      });
+      selects.forEach((select) => select.addEventListener('change', update));
+    }
+  }
+
+  customElements.define('prop-search', PropSearch);
+</script>

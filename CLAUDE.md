@@ -6,7 +6,7 @@ Junade's portfolio, kept as a journal. It should feel like him, not like a digit
 ## Who the site is about
 
 - Junade fixes things that aren’t working, mostly with software. Film is part of his life, not the whole pitch.
-- Proplens is one project among equals. Its story and van booking stay beside it, never at the top of the page.
+- Proplens is one project among equals. Its story and prop search stay beside it, never at the top of the page.
 - He works remotely, on contract or part-time, and freelances in film the rest of the time.
 - Introduce him plainly: who he is, what he’s making now, how he works. No slogans.
 
