@@ -1,4 +1,5 @@
 export const email = 'hello@junade.africa';
+export const booking = 'https://cal.com/junade-mchunu/15min';
 export const linkedin = 'https://www.linkedin.com/in/junade-mchunu/';
 export const github = 'https://github.com/JudasMorningstar';
 

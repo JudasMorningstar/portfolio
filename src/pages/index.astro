@@ -7,7 +7,7 @@ import Marked from '@/components/Marked.astro';
 import Row from '@/components/Row.astro';
 import Page from '@/layouts/Page.astro';
 import { getStories } from '@/lib/posts';
-import { email, github, linkedin, projectIds, projects } from '@/lib/site';
+import { booking, email, github, linkedin, projectIds, projects } from '@/lib/site';
 
 const stories = await getStories();
 ---
@@ -106,6 +106,7 @@ const stories = await getStories();
       overlap with Europe.
     </p>
     <p class="mt-4 font-sans text-2xl"><a class="inline-block py-1.5" href={`mailto:${email}`}>{email}</a></p>
+    <p class="mt-1 font-sans text-[1.0625rem]"><a class="inline-block py-2.5 font-medium" href={booking}>Or book a 15-minute call</a></p>
     <div class="mt-14 flex flex-wrap gap-x-7 font-sans text-base">
       <a href={linkedin} class="py-2.5">LinkedIn</a>
       <a href={github} class="py-2.5">GitHub</a>
