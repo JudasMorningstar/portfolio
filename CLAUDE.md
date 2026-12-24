@@ -90,7 +90,7 @@ Keep them small and still. Colour only what a duck carries, in its project’s c
 - Each one must work by mouse, touch and keyboard, announce changes with `role="status"`, and respect `prefers-reduced-motion`.
 - Plain custom elements in `.astro` files. No UI framework or animation library without asking.
 - Switching state must not make the page jump.
-- The prop search sits in a window, so it’s clear where the software starts and the page stops. Its three buttons are the macOS red, yellow and green, the one place colour is borrowed from somewhere else, and each one works.
+- A demo of software sits in a `<Window>`, so it’s clear where the software starts and the page stops. The three buttons are the macOS red, yellow and green, the one place colour is borrowed from somewhere else, and each one works.
 - Example data is made up, and the text says so. Never use real jobs, crew, suppliers or prices.
 
 ## Writing in Junade's voice

@@ -1,4 +1,7 @@
 ---
+import Window from '@/components/Window.astro';
+import { props } from '@/lib/prop-search';
+
 // Made up. Never use a real job here.
 const messages = [
   ['07:12', 'Art director', 'Love the brown chair. Is it available?'],
@@ -11,88 +14,103 @@ const messages = [
   ['09:10', 'Swing gang', 'We’re in the truck. Where are we going?'],
 ];
 const facts = [
-  ['From', 'Supplier B'],
   ['Price', 'R450 each'],
-  ['Quantity', '4 needed, 6 available, 1 damaged'],
-  ['Set', 'Study'],
+  ['Needed', '4'],
+  ['Available', '5 good, 1 damaged'],
   ['Collecting', 'Swing gang, today'],
 ];
 ---
 
-<same-morning>
-  <div role="group" aria-label="Show the same morning as" class="tabs">
-    <button type="button" aria-pressed="true" data-tab="chat">Group chat</button>
-    <button type="button" aria-pressed="false" data-tab="list">One list</button>
-  </div>
-  <!-- Both views share one grid cell, so switching never moves the page. -->
-  <div class="views">
-    <div class="chat" data-view="chat">
-      {
-        messages.map(([time, who, text]) => (
-          <div>
-            <span>
-              {time} {who}
-            </span>
-            <span>{text}</span>
+<div class="my-9">
+  <Window title="Art department">
+    <same-morning>
+      <div role="group" aria-label="Show the same morning as" class="tabs">
+        <button type="button" aria-pressed="true" data-tab="chat">Group chat</button>
+        <button type="button" aria-pressed="false" data-tab="list">Prop card</button>
+      </div>
+      <!-- Both views share one grid cell, so switching never moves the page. -->
+      <div class="views">
+        <!-- Opens at the newest message, like a real chat. The answer is further up. -->
+        <ol class="chat" tabindex="0" aria-label="Group chat" data-view="chat">
+          {
+            messages.map(([time, who, text]) => (
+              <li class:list={[who === 'Props' && 'mine']}>
+                <span class="who">{who}</span>
+                <span class="text">{text}</span>
+                <span class="time">{time}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="list" data-view="list" data-off>
+          <div class="picture">
+            <svg viewBox="0 0 100 94" aria-hidden="true"><path d={props[0].art} /></svg>
           </div>
-        ))
-      }
-    </div>
-    <div data-view="list" data-off>
-      <div class="prop">Brown chair</div>
-      <dl>
-        {
-          facts.map(([name, value]) => (
-            <>
-              <dt>{name}</dt>
-              <dd>{value}</dd>
-            </>
-          ))
-        }
-        <dt>Status</dt>
-        <dd role="status" data-collected>Not collected yet</dd>
-      </dl>
-      <button type="button" class="mark" data-mark>Mark as collected</button>
-    </div>
-  </div>
-</same-morning>
+          <div class="about">
+            <h3>Brown chair</h3>
+            <p>From Supplier B</p>
+            <dl>
+              {
+                facts.map(([name, value]) => (
+                  <div>
+                    <dt>{name}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))
+              }
+              <div>
+                <dt>Set</dt>
+                <dd><s>Lounge</s> Study</dd>
+              </div>
+              <div>
+                <dt>Status</dt>
+                <dd role="status"><span data-collected>Booked</span></dd>
+              </div>
+            </dl>
+            <button type="button" class="mark" data-mark>Mark as collected</button>
+          </div>
+        </div>
+      </div>
+    </same-morning>
+  </Window>
+</div>
 
 <style>
   same-morning {
-    font-family: var(--font-sans);
     display: block;
-    margin: 2rem 0 2.5rem;
-    padding: clamp(18px, 3vw, 32px);
-    border: 1px solid var(--color-line);
-    border-radius: 12px;
-    background: #fff;
-    font-size: 1.125rem;
-    line-height: 1.5;
+    padding-bottom: clamp(16px, 4vw, 28px);
   }
   .tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 300px;
+    margin: 0 auto 16px;
+    padding: 3px;
+    border-radius: 10px;
+    background: #f1f0ea;
   }
-  button {
+  .tabs button {
     min-height: 44px;
-    padding: 0 18px;
-    border: 1px solid var(--color-line);
     border-radius: 8px;
-    font-size: 1.0625rem;
     font-weight: 500;
   }
   .tabs button[aria-pressed='true'] {
-    border-color: var(--color-ink);
-    background: #f4f3ee;
+    background: #fff;
+    box-shadow: 0 1px 3px rgb(26 25 21 / 0.2);
   }
   .views {
     display: grid;
+    /* Tall enough for a sliver of an earlier message, so it's clear there's more above. */
+    height: 506px;
   }
-  .views > div {
+  /* Expanded, it shows as much of the chat as fits. */
+  :global(dialog:modal) .views {
+    height: min(660px, 100dvh - 200px);
+  }
+  .views > * {
     grid-area: 1 / 1;
     min-width: 0;
+    min-height: 0;
   }
   [data-off] {
     visibility: hidden;
@@ -100,50 +118,140 @@ const facts = [
   .chat {
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
+    overflow-y: auto;
+    padding: 4px 12px 4px 4px;
+    scrollbar-width: thin;
   }
-  .chat > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 24px;
+  .chat li {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 8px;
+    max-width: 85%;
   }
-  .chat span:first-child {
-    flex: 0 0 200px;
+  .who,
+  .time {
     color: var(--color-ink-faint);
-    font-family: var(--font-script);
+    font-size: 0.9375rem;
   }
-  .chat span:last-child {
-    flex: 1 1 260px;
+  .time {
+    justify-self: end;
+    grid-area: 1 / 2;
   }
-  .prop {
-    font-size: 1.75rem;
-    line-height: 1.25;
-    letter-spacing: -0.014em;
+  .text {
+    grid-column: 1 / -1;
+    margin-top: 3px;
+    padding: 9px 14px;
+    border-radius: 4px 16px 16px;
+    background: #f1f0ea;
+  }
+  /* Purple is props, here as everywhere else. */
+  .mine {
+    align-self: flex-end;
+  }
+  .mine .text {
+    border-radius: 16px 4px 16px 16px;
+    background: var(--color-props);
+  }
+  /* The prop first, and everything about it beside it. */
+  .list {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 12px;
+  }
+  .picture {
+    display: grid;
+    flex: 0 0 136px;
+    /* The line is the floor. */
+    background: linear-gradient(#f1f0ea calc(100% - 22px), var(--color-line-strong) 0 calc(100% - 20px), #e6e4db 0);
+  }
+  .picture svg {
+    place-self: end center;
+    height: 104px;
+    margin-bottom: 19px;
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .about {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 14px 16px 16px;
+    overflow-y: auto;
+  }
+  h3 {
+    font-size: 1.375rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .about p,
+  dt,
+  s {
+    color: var(--color-ink-faint);
   }
   dl {
     display: grid;
-    grid-template-columns: minmax(90px, 140px) minmax(0, 1fr);
-    gap: 12px 24px;
-    max-width: 560px;
-    margin-top: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-line);
   }
   dt {
-    color: var(--color-ink-faint);
+    font-size: 0.9375rem;
   }
-  [data-collected] {
+  dd {
     font-weight: 500;
   }
+  s {
+    font-weight: 400;
+  }
+  @media (min-width: 720px) {
+    .list {
+      flex-direction: row;
+    }
+    .picture {
+      flex: 0 0 42%;
+      background: linear-gradient(#f1f0ea calc(100% - 72px), var(--color-line-strong) 0 calc(100% - 70px), #e6e4db 0);
+    }
+    .picture svg {
+      height: 250px;
+      stroke-width: 1.3;
+      max-width: 100%;
+      margin-bottom: 66px;
+    }
+    .about {
+      padding: 28px;
+    }
+    h3 {
+      font-size: 1.625rem;
+    }
+    dl {
+      gap: 20px;
+      margin-top: 20px;
+      padding-top: 20px;
+    }
+  }
   [data-collected][data-done] {
-    justify-self: start;
-    padding: 0 0.3em;
+    padding: 1px 4px;
     background: var(--color-props);
   }
   .mark {
+    flex: none;
     min-height: 48px;
-    margin-top: 28px;
-    border-color: var(--color-ink);
+    margin-top: auto;
+    border: 1px solid var(--color-ink);
+    border-radius: 8px;
     background: var(--color-ink);
     color: #fff;
+    font-weight: 500;
   }
   .mark[data-done] {
     background: #fff;
@@ -157,7 +265,16 @@ const facts = [
       const tabs = [...this.querySelectorAll<HTMLElement>('[data-tab]')];
       const views = [...this.querySelectorAll<HTMLElement>('[data-view]')];
       const mark = this.querySelector<HTMLElement>('[data-mark]')!;
+      const chat = this.querySelector<HTMLElement>('.chat')!;
 
+      // Start at the newest message, and keep the place when the window closes, folds or expands.
+      let at = chat.scrollHeight;
+      chat.addEventListener('scroll', () => {
+        if (chat.clientHeight) at = chat.scrollTop;
+      });
+      new ResizeObserver(() => {
+        if (chat.clientHeight) chat.scrollTop = at;
+      }).observe(chat);
       tabs.forEach((tab) =>
         tab.addEventListener('click', () => {
           tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
@@ -169,7 +286,7 @@ const facts = [
         mark.textContent = done ? 'Undo' : 'Mark as collected';
         const status = this.querySelector('[data-collected]')!;
         status.toggleAttribute('data-done', done);
-        status.textContent = done ? 'Collected' : 'Not collected yet';
+        status.textContent = done ? 'Collected' : 'Booked';
       });
     }
   }

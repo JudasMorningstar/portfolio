@@ -1,207 +1,47 @@
 ---
-import Duck from '@/components/Duck.astro';
-import { crew } from '@/lib/ducks';
+import Window from '@/components/Window.astro';
 import { answer, because, details, howMany, props, search } from '@/lib/prop-search';
 
 const start = 'how many brown chairs?';
 const found = search(start);
 const first = found.indexOf(true);
 const tries = ['chiar', 'wooden seat', 'couch'];
-
-const controls = [
-  { does: 'close', label: 'Close', sign: 'M4.5,4.5 L9.5,9.5 M9.5,4.5 L4.5,9.5' },
-  { does: 'minimise', label: 'Minimise', sign: 'M4,7 H10' },
-  { does: 'expand', label: 'Expand', sign: 'M4.6,4.6 H8 L4.6,8 Z M9.4,9.4 H6 L9.4,6 Z' },
-];
 ---
 
-<prop-search>
-  <!-- A dialog, so expanding it gets Escape and keyboard focus right without extra code. -->
-  <dialog open role="region" aria-labelledby="prop-window">
-    <div class="bar">
-      <div class="controls">
-        {
-          controls.map(({ does, label, sign }) => (
-            <button type="button" aria-label={label} title={label} data-does={does}>
-              <svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="6.25" /><path d={sign} /></svg>
+<Window title="Prop search">
+  <prop-search>
+    <label for="prop-question">Ask for a prop</label>
+    <input id="prop-question" type="text" value={start} autocomplete="off" spellcheck="false" enterkeyhint="search" data-query />
+    <div class="tries">
+      <span>Try</span>
+      {tries.map((words) => <button type="button" data-try>{words}</button>)}
+    </div>
+    <p role="status" class="answer"><strong data-answer>{answer(found)}</strong> <span data-because>{because(start, found)}</span></p>
+    <!-- Every prop keeps its place, so the page never moves while someone types. -->
+    <ul>
+      {
+        props.map((prop, i) => (
+          <li>
+            <button type="button" class="prop" data-prop={i} data-match={found[i]} aria-pressed={i === first ? 'true' : 'false'}>
+              <svg viewBox="0 0 100 94" aria-hidden="true"><path d={prop.art} /></svg>
+              <span class="label">
+                <span class="name">{prop.name}</span>
+                <span class="count">{howMany(prop)}</span>
+                <span class="sr-only" data-says>{found[i] ? 'Matches' : ''}</span>
+              </span>
             </button>
-          ))
-        }
-      </div>
-      <p id="prop-window">Prop search</p>
-    </div>
-    <div class="inside">
-      <label for="prop-question">Ask for a prop</label>
-      <input id="prop-question" type="text" value={start} autocomplete="off" spellcheck="false" enterkeyhint="search" data-query />
-      <div class="tries">
-        <span>Try</span>
-        {tries.map((words) => <button type="button" data-try>{words}</button>)}
-      </div>
-      <p role="status" class="answer"><strong data-answer>{answer(found)}</strong> <span data-because>{because(start, found)}</span></p>
-      <!-- Every prop keeps its place, so the page never moves while someone types. -->
-      <ul>
-        {
-          props.map((prop, i) => (
-            <li>
-              <button type="button" class="prop" data-prop={i} data-match={found[i]} aria-pressed={i === first ? 'true' : 'false'}>
-                <svg viewBox="0 0 100 94" aria-hidden="true"><path d={prop.art} /></svg>
-                <span class="label">
-                  <span class="name">{prop.name}</span>
-                  <span class="count">{howMany(prop)}</span>
-                  <span class="sr-only" data-says>{found[i] ? 'Matches' : ''}</span>
-                </span>
-              </button>
-            </li>
-          ))
-        }
-      </ul>
-      <!-- Stays in view on a phone, where the shelves are taller than the screen. -->
-      <p role="status" class="picked"><strong data-name>{props[first].name}.</strong> <span data-details>{details(props[first])}</span></p>
-    </div>
-  </dialog>
-  <div class="closed" hidden>
-    <Duck {...crew.asleep} />
-    <p>Closed for the day.</p>
-    <button type="button" data-reopen>Open it again</button>
-  </div>
-</prop-search>
+          </li>
+        ))
+      }
+    </ul>
+    <!-- Stays in view on a phone, where the shelves are taller than the screen. -->
+    <p role="status" class="picked"><strong data-name>{props[first].name}.</strong> <span data-details>{details(props[first])}</span></p>
+  </prop-search>
+</Window>
 
 <style>
   prop-search {
     display: block;
-    font: 1.0625rem/1.45 var(--font-sans);
-  }
-  dialog {
-    position: static;
-    width: 100%;
-    max-width: none;
-    max-height: none;
-    margin: 0;
-    padding: 0;
-    border: 1px solid var(--color-line-strong);
-    border-radius: 12px;
-    background: #fff;
-    color: inherit;
-    box-shadow: 0 14px 32px -12px rgb(26 25 21 / 0.22);
-  }
-  .bar {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 44px;
-    border-bottom: 1px solid var(--color-line);
-    border-radius: 11px 11px 0 0;
-    background: #f1f0ea;
-  }
-  .bar p {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    pointer-events: none;
-  }
-  .controls {
-    display: flex;
-    padding-left: 10px;
-  }
-  .controls button {
-    display: grid;
-    place-items: center;
-    width: 28px;
-    height: 44px;
-  }
-  .controls svg {
-    width: 16px;
-    height: 16px;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  /* The macOS colours, because that's how people know these buttons. */
-  .controls circle {
-    fill: var(--light);
-    stroke: rgb(0 0 0 / 0.14);
-    stroke-width: 0.8;
-  }
-  [data-does='close'] {
-    --light: #ff5f57;
-  }
-  [data-does='minimise'] {
-    --light: #febc2e;
-  }
-  [data-does='expand'] {
-    --light: #28c840;
-  }
-  /* As on a Mac, the signs show when you reach for them. A phone can't hover, so there they always show. */
-  .controls path {
-    fill: rgb(0 0 0 / 0.65);
-    stroke: rgb(0 0 0 / 0.65);
-    stroke-width: 1.2;
-    opacity: 0;
-  }
-  [data-does='expand'] path {
-    stroke-width: 0.4;
-  }
-  .controls:hover path,
-  .controls:focus-within path {
-    opacity: 1;
-  }
-  @media (hover: none) {
-    .controls path {
-      opacity: 1;
-    }
-  }
-  .inside {
-    padding: clamp(14px, 4vw, 28px) clamp(12px, 4vw, 28px) 0;
-  }
-  [data-minimised] .bar {
-    border-bottom: 0;
-    border-radius: 11px;
-  }
-  [data-minimised] .inside {
-    display: none;
-  }
-  /* Expanded: as much of the screen as it can use. */
-  dialog:modal {
-    position: fixed;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    width: min(1040px, 100% - 24px);
-    height: fit-content;
-    max-height: calc(100dvh - 24px);
-    margin: auto;
-  }
-  dialog:modal .bar {
-    flex: none;
-  }
-  dialog:modal .inside {
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  dialog::backdrop {
-    background: rgb(26 25 21 / 0.45);
-  }
-  .closed {
-    --duck-height: 84px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 24px 0 8px;
-  }
-  .closed[hidden] {
-    display: none;
-  }
-  .closed p {
-    margin-top: 10px;
-  }
-  .closed button {
-    min-height: 44px;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: var(--color-line-strong);
-    text-underline-offset: 4px;
   }
   label,
   .tries span {
@@ -322,7 +162,7 @@ const controls = [
     .answer {
       min-height: 2.9em;
     }
-    dialog:modal ul {
+    :global(dialog:modal) ul {
       grid-template-columns: repeat(6, minmax(0, 1fr));
     }
   }
@@ -372,78 +212,6 @@ const controls = [
         }),
       );
       shelf.forEach((prop, i) => prop.addEventListener('click', () => pick(i)));
-
-      this.useWindow();
-    }
-
-    useWindow() {
-      const box = this.querySelector('dialog')!;
-      const closed = this.querySelector<HTMLElement>('.closed')!;
-      const reopen = this.querySelector<HTMLElement>('[data-reopen]')!;
-      const button = (does: string) => this.querySelector<HTMLElement>(`[data-does="${does}"]`)!;
-      const name = (does: string, label: string) => {
-        button(does).ariaLabel = label;
-        button(does).title = label;
-      };
-
-      // Whatever changes below, the top of the window stays where it was on the screen.
-      const hold = (change: () => void) => {
-        const top = this.getBoundingClientRect().top;
-        change();
-        window.scrollBy({ top: this.getBoundingClientRect().top - top, behavior: 'instant' });
-      };
-      const minimise = (yes: boolean) => {
-        box.toggleAttribute('data-minimised', yes);
-        name('minimise', yes ? 'Show it again' : 'Minimise');
-      };
-      const expand = (yes: boolean) => {
-        if (yes === box.matches(':modal')) return;
-        // Hold its place, so the page behind doesn't move.
-        this.style.minHeight = yes ? `${this.offsetHeight}px` : '';
-        box.close();
-        if (yes) box.showModal();
-        else box.show();
-        // On the page it's part of the page, not a dialog.
-        if (yes) box.removeAttribute('role');
-        else box.setAttribute('role', 'region');
-        document.documentElement.style.overflow = yes ? 'hidden' : '';
-        name('expand', yes ? 'Back to the page' : 'Expand');
-        button('expand').focus({ preventScroll: true });
-      };
-
-      button('expand').addEventListener('click', () => {
-        minimise(false);
-        expand(!box.matches(':modal'));
-      });
-      button('minimise').addEventListener('click', () => {
-        expand(false);
-        hold(() => minimise(!box.hasAttribute('data-minimised')));
-        button('minimise').focus({ preventScroll: true });
-      });
-      button('close').addEventListener('click', () => {
-        expand(false);
-        hold(() => {
-          minimise(false);
-          box.close();
-          closed.hidden = false;
-        });
-        reopen.focus({ preventScroll: true });
-      });
-      reopen.addEventListener('click', () => {
-        hold(() => {
-          closed.hidden = true;
-          box.show();
-        });
-        button('close').focus({ preventScroll: true });
-      });
-      // Escape, or a click outside, puts it back on the page.
-      box.addEventListener('cancel', (event) => {
-        event.preventDefault();
-        expand(false);
-      });
-      box.addEventListener('click', (event) => {
-        if (event.target === box) expand(false);
-      });
     }
   }
 
