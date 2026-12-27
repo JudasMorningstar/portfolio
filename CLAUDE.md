@@ -41,7 +41,7 @@ Colours come from script breakdowns, where each kind of thing has its own highli
 
 - **Recia**: Junade. Everything he says in sentences.
 - **General Sans**: headings outside the journal, his name, the menu, links that stand alone, and working pieces of interface.
-- **Excalifont**, Junade’s handwriting. In the journal and its stories: titles, dates, project marks and status. Also margin notes and the few words beside a mood duck. Never whole paragraphs: his sentences stay in Recia.
+- **Excalifont**, Junade’s handwriting. In the journal and its stories: titles, dates, project marks and status, and an entry’s title wherever it’s linked from outside the journal. Also margin notes and the few words beside a mood duck. Never whole paragraphs: his sentences stay in Recia.
 - **Courier Prime**, the typeface of scripts: build logs, and nothing else that isn’t a log or a script.
 
 Don't add another typeface.
