@@ -55,7 +55,16 @@ const stories = await getStories();
             return (
               <Row>
                 <h3 slot="label" class="text-2xl leading-[1.4] font-medium">
-                  <Marked as={mark}>{href ? <a href={href}>{name}</a> : name}</Marked>
+                  <Marked as={mark}>
+                    {href ? (
+                      <a href={href} target="_blank" rel="noopener">
+                        {name}
+                        <span class="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ) : (
+                      name
+                    )}
+                  </Marked>
                 </h3>
                 <p class="text-ink-soft sm:pt-0.5">{about}</p>
                 {story && (
