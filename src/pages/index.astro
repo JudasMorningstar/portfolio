@@ -2,6 +2,7 @@
 import PropSearch from '@/components/PropSearch.astro';
 import DuckLine from '@/components/DuckLine.astro';
 import BackgroundDuck from '@/components/BackgroundDuck.astro';
+import Link from '@/components/Link.astro';
 import Journal from '@/components/Journal.astro';
 import Marked from '@/components/Marked.astro';
 import Row from '@/components/Row.astro';
@@ -56,14 +57,7 @@ const stories = await getStories();
               <Row>
                 <h3 slot="label" class="text-2xl leading-[1.4] font-medium">
                   <Marked as={mark}>
-                    {href ? (
-                      <a href={href} target="_blank" rel="noopener">
-                        {name}
-                        <span class="sr-only"> (opens in a new tab)</span>
-                      </a>
-                    ) : (
-                      name
-                    )}
+                    {href ? <Link href={href}>{name}</Link> : name}
                   </Marked>
                 </h3>
                 <p class="text-ink-soft sm:pt-0.5">{about}</p>
@@ -118,10 +112,10 @@ const stories = await getStories();
       overlap with Europe.
     </p>
     <p class="mt-4 font-sans text-2xl"><a class="inline-block py-1.5" href={`mailto:${email}`}>{email}</a></p>
-    <p class="mt-1 font-sans text-[1.0625rem]"><a class="inline-block py-2.5 font-medium" href={booking}>Or book a 15-minute call</a></p>
+    <p class="mt-1 font-sans text-[1.0625rem]"><Link class="inline-block py-2.5 font-medium" href={booking}>Or book a 15-minute call</Link></p>
     <div class="mt-14 flex flex-wrap gap-x-7 font-sans text-base">
-      <a href={linkedin} class="py-2.5">LinkedIn</a>
-      <a href={github} class="py-2.5">GitHub</a>
+      <Link href={linkedin} class="py-2.5">LinkedIn</Link>
+      <Link href={github} class="py-2.5">GitHub</Link>
     </div>
   </footer>
 </Page>

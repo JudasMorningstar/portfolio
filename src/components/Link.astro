@@ -1,0 +1,21 @@
+---
+// Links to other sites open in a new tab, so the reader doesn't lose their place here.
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'>;
+const { href, ...rest } = Astro.props;
+const external = typeof href === 'string' && /^https?:\/\//.test(href);
+---
+
+{
+  external ? (
+    <a href={href} target="_blank" rel="noopener" {...rest}>
+      <slot />
+      <span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  ) : (
+    <a href={href} {...rest}>
+      <slot />
+    </a>
+  )
+}
